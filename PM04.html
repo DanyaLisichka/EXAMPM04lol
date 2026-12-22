@@ -1,0 +1,862 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Конспект · Экзамен по ПМ.04</title>
+<meta name="description" content="57 теоретических вопросов и 31 практическое задание по веб-дизайну и разработке сайтов. Ответы и примеры кода для подготовки к экзамену ПМ.04.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%23335ff0'/%3E%3Cpath d='M5 9Q13 8 17 12V28Q12 25 5 26ZM31 9Q23 8 19 12V28Q24 25 31 26Z' fill='white'/%3E%3C/svg%3E">
+<script>
+try { if (localStorage.getItem('pm04-theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch {}
+</script>
+<style>
+*{box-sizing:border-box}
+:root{
+  color-scheme:light;
+  --bg:#f6f8fc;--card:#fff;--ink:#172038;--sub:#4e5e79;--muted:#758199;
+  --edge:#dee4ef;--blue:#315eea;--onblue:#fff;--pale:#edf2ff;--tab:#e8edf6;
+  --hover:#f1f5ff;--rail:#cbd5e6;--grid:#7496e71c;--hero:#e4edff;--heroborder:#d3dffd;
+  --shadow:0 2px 3px #162b5505,0 1px 2px #162b5503;--tag:#e9edf5;--focus:#2e59e5;
+}
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --bg:#101522;--card:#1b2334;--ink:#f4f6fe;--sub:#c0cbe1;--muted:#a3b1c9;
+  --edge:#313d53;--blue:#97afff;--pale:#293a61;--tab:#222c40;--hover:#25314b;--rail:#455576;
+  --grid:#89a5ed12;--hero:#202f55;--heroborder:#344977;--tag:#34425d;--focus:#a9bcff;
+}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,p{margin:0}
+button,input{font:inherit;color:inherit}
+button{padding:0;cursor:pointer;background:none;border:0;display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:550;transition:background .15s,color .15s,border-color .15s;-webkit-tap-highlight-color:transparent}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,pre:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+[hidden]{display:none!important}
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{width:min(1060px,91%);margin:0 auto}
+.icon{width:21px;height:21px;flex-shrink:0;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;fill:none;display:block}
+.iconBtn{width:40px;height:40px;flex-shrink:0;border-radius:11px}
+header{background:var(--card);border-bottom:1px solid var(--edge)}
+.top,.brand,.actions{display:flex;align-items:center}
+.top{height:74px;justify-content:space-between}
+.brand{font-size:1.48rem;font-weight:760;letter-spacing:-.043em;gap:10px}
+.actions{gap:16px}
+#saved{font-size:.97rem;border-radius:10px;padding:0 10px;height:40px;gap:9px;color:var(--ink)}
+#saved .icon{width:19px;height:21px}
+#saved[aria-pressed=true]{background:var(--pale);color:var(--blue)}
+#saved[aria-pressed=true] .icon,.mark[aria-pressed=true] .icon{fill:currentColor}
+.count{font-size:.82rem;display:inline-flex;align-items:center;justify-content:center;height:23px;min-width:23px;line-height:1;font-weight:650;border-radius:7px;padding:0 6px;font-variant-numeric:tabular-nums;background:var(--tag);color:var(--sub)}
+#saved .count{background:var(--pale);color:var(--blue);border-radius:8px}
+.divider{height:24px;width:1px;background:var(--edge)}
+#theme{color:var(--ink);margin-right:-6px}
+#theme .icon{height:23px;width:23px}
+main{padding:30px 0 70px}
+.banner{
+  position:relative;display:flex;align-items:center;overflow:hidden;isolation:isolate;min-height:202px;
+  padding:32px 4.2%;border-radius:22px;border:1px solid var(--heroborder);
+  background:var(--hero)
+}
+.banner:before{content:"";position:absolute;inset:0;z-index:-2;background-image:linear-gradient(to right,var(--grid) 1px,transparent 1px),linear-gradient(to bottom,var(--grid) 1px,transparent 1px);background-size:27px 27px;background-position:50% 50%;mask-image:linear-gradient(90deg,rgba(0,0,0,.33),#000 84%)}
+h1{font-size:clamp(2rem,4.35vw,3.35rem);font-weight:770;letter-spacing:-.05em;line-height:1.14}
+h1 span{display:inline-block;position:relative;color:var(--blue);white-space:nowrap}
+h1 span svg{position:absolute;width:104%;height:.24em;left:-1%;bottom:-.115em;transform:rotate(-1.3deg);z-index:-1}
+.intro p{color:var(--sub);font-size:clamp(1rem,1.8vw,1.27rem);font-weight:450;line-height:1.45;margin-top:18px;letter-spacing:-.015em}
+.art{position:absolute;height:auto;width:40%;max-height:100%;right:2.1%;z-index:-1;top:50%;transform:translateY(-50%)}
+.toolbar{display:flex;align-items:center;gap:14px;margin:26px 0 22px}
+.tabs{display:flex;align-items:center;background:var(--tab);padding:4px;gap:3px;border-radius:14px;min-height:54px}
+.tabs button{height:46px;color:var(--sub);padding:0 19px;font-size:1rem;letter-spacing:-.01em;border-radius:11px;gap:9px;font-weight:600}
+.tabs .count{background:var(--card);font-weight:620;font-size:.81rem;min-width:28px;height:22px}
+.tabs button[aria-selected=true]{color:white;background:#345feb;box-shadow:0 2px 5px #1d46b636}
+.tabs button[aria-selected=true] .count{color:white;background:#ffffff36}
+.find,#expand{height:48px;border-radius:12px;border:1px solid var(--edge);background:var(--card);box-shadow:var(--shadow)}
+.find{display:flex;align-items:center;padding:0 13px 0 16px;gap:11px;max-width:330px;flex:1;margin-left:auto;min-width:0;color:var(--muted)}
+.find:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px #557ffc24}
+.find input{width:100%;min-width:0;background:none;color:var(--ink);padding:0;border:0;outline:none;height:100%;font-size:1rem;appearance:none}
+.find input::placeholder{color:var(--muted);opacity:1}
+.find input::-webkit-search-cancel-button{appearance:none}
+kbd{font-family:inherit;font-weight:500;font-size:.85rem;border:1px solid var(--edge);border-radius:6px;min-width:23px;text-align:center;background:var(--bg);height:24px;line-height:22px}
+#clear{margin-right:-9px}
+#expand{min-width:178px;padding:0 15px;color:var(--sub);font-size:.94rem;gap:9px}
+#expand .icon{width:18px;height:18px}
+.list{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+article{background:var(--card);border:1px solid var(--edge);border-radius:15px;box-shadow:var(--shadow);transition:border-color .15s}
+.head{position:relative}
+.head h2{font-size:1.0625rem;line-height:1.48;letter-spacing:-.012em}
+.toggle{font-size:inherit;letter-spacing:inherit;text-align:left;width:100%;padding:18px 124px 18px 21px;gap:18px;min-height:78px;border-radius:15px;justify-content:flex-start;font-weight:540}
+.number{width:39px;height:39px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.98rem;background:var(--pale);color:var(--blue);font-weight:660;font-variant-numeric:tabular-nums;border-radius:11px;letter-spacing:-.015em}
+.question{overflow-wrap:anywhere;white-space:pre-line}
+.mark,.chev{position:absolute;top:50%;transform:translateY(-50%);display:flex;align-items:center;justify-content:center}
+.mark{right:60px;color:var(--muted)}
+.mark .icon{width:20px;height:20px;stroke-width:1.75}
+.mark[aria-pressed=true]{color:var(--blue)}
+.chev{right:22px;color:var(--sub);background:var(--bg);border-radius:50%;width:32px;height:32px}
+.chev .icon{transition:transform .19s;stroke-width:2.1;width:19px;height:19px}
+article.open{border-color:var(--rail)}
+.open .chev .icon{transform:rotate(180deg)}
+.open .chev{background:var(--pale);color:var(--blue)}
+.open .number{background:#345feb;color:white}
+.answer{margin:0 35px 0 78px;padding:19px 0 25px;border-top:1px solid var(--edge);font-size:1rem;line-height:1.65;color:var(--sub);overflow-wrap:anywhere}
+.answer>*+*{margin-top:13px}
+.answer strong{color:var(--ink);font-weight:650}
+.answer ul{padding-left:22px;margin-bottom:0}
+.answer li+li{margin-top:6px}
+.answer li::marker{color:var(--blue)}
+code,pre{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+.answer :not(pre)>code{display:inline;font-size:.92em;line-height:1.4;padding:.1em .3em;background:var(--pale);color:var(--blue);border-radius:5px}
+.snippet{overflow:hidden;border-radius:12px;background:#172238;color:#e3ecff;margin-top:17px}
+.codebar{background:#22314b;color:#bfd0ef;display:flex;justify-content:space-between;align-items:center;font-size:.86rem;font-weight:600;padding:6px 12px 6px 19px}
+.copy{display:flex;font-size:.875rem;gap:7px;padding:6px 9px;border-radius:7px;font-weight:500;line-height:1.5;color:#f6f8ff}
+.copy .icon{width:16px;height:16px}
+pre{margin:0;overflow:auto;tab-size:2;padding:17px 19px 20px;line-height:1.6;font-size:.93rem;white-space:pre}
+pre:focus-visible{outline-offset:-3px}
+.source{display:inline-block;color:var(--blue);font-size:.92rem;text-underline-offset:3px;text-decoration-thickness:1px}
+#empty{text-align:center;background:var(--card);border:1px solid var(--edge);border-radius:16px;padding:48px 20px}
+#empty h2{font-size:1.27rem;letter-spacing:-.02em}
+#empty p{color:var(--sub);margin:8px auto 20px;max-width:440px}
+#emptyIcon{display:inline-flex;background:var(--pale);color:var(--blue);border-radius:15px;padding:15px;margin-bottom:12px}
+#reset{color:white;background:#345feb;padding:11px 20px;border-radius:10px}
+#up{position:fixed;right:24px;bottom:24px;width:44px;height:44px;background:var(--card);border:1px solid var(--rail);border-radius:50%;box-shadow:0 2px 16px #2c437825}
+#up .icon{transform:rotate(180deg)}
+@media(hover:hover){
+  .iconBtn:hover,#saved:hover,#expand:enabled:hover,.tabs button[aria-selected=false]:hover,#up:hover{background:var(--hover);color:var(--blue)}
+  article:has(.toggle:hover){border-color:#9bb2f4}
+  .toggle:hover .chev{background:var(--pale);color:var(--blue)}
+  .copy:hover{background:#ffffff21}
+  #reset:hover{background:#1e4acb}
+}
+@media(min-width:1200px){#up{right:calc((100vw - 1060px) / 4 - 22px)}}
+@media(max-width:940px){
+  .toolbar{gap:10px}.tabs button{padding:0 13px;gap:7px}.find{padding:0 12px;gap:7px}
+  .banner{min-height:172px}.art{right:1%}
+  #expand{min-width:0;padding:0 13px}
+  .toggle{padding-right:110px}.mark{right:53px}.chev{right:16px}
+}
+@media(max-width:810px){
+  .find kbd{display:none}#expand span{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden;white-space:nowrap}
+  #expand{width:48px}#expand .icon{width:20px;height:20px}
+  .wrap{width:93%}.intro p{margin-top:14px}.art{width:41%}
+}
+@media(max-width:680px){
+  .wrap{width:calc(100% - 32px)}
+  .top{height:62px}.brand{font-size:1.25rem;gap:7px}.brand svg{width:33px;height:33px}
+  .actions{gap:8px}#saved{padding:0 6px;gap:6px;font-size:.9rem}.divider{height:20px}
+  #theme{margin-right:-7px}#theme .icon{width:21px;height:21px}
+  main{padding-top:17px}
+  .banner{border-radius:17px;padding:20px;min-height:142px}
+  .intro{width:67%}h1{font-size:clamp(1.46rem,5.1vw,2.1rem)}.intro p{font-size:.95rem;line-height:1.4;margin-top:12px;max-width:14em}
+  .art{width:42%;right:-2.5%}
+  .toolbar{flex-wrap:wrap;gap:12px 9px;margin:18px 0 15px}
+  .tabs{width:100%;min-height:50px;border-radius:13px}.tabs button{flex:1;min-width:0;white-space:nowrap;height:42px;padding:0 7px;font-size:.97rem}
+  .tabs .icon{width:18px;height:18px}.tabs .count{min-width:23px;font-size:.79rem}
+  .find{max-width:none;flex:auto;width:calc(100% - 60px);margin:0;height:45px;padding:0 14px;gap:10px}
+  #expand{height:45px;width:46px}
+  .list{gap:10px}article{border-radius:13px}
+  .head h2{font-size:1rem;line-height:1.45;letter-spacing:-.009em}
+  .toggle{gap:11px;padding:16px 79px 16px 13px;min-height:69px;align-items:start}
+  .question{padding:4px 0 3px}
+  .number{width:32px;height:32px;border-radius:9px;font-size:.87rem}
+  .chev,.mark{top:32px}.chev{width:27px;height:27px;right:12px}.mark{right:39px;width:36px}.mark .icon{width:19px;height:19px}
+  .answer{margin:0 15px;padding:15px 0 18px;font-size:1rem;line-height:1.55}
+  pre{font-size:.88rem;padding:13px}.codebar{padding:5px 6px 5px 13px}
+  #up{right:15px;bottom:15px}
+}
+@media(max-width:480px){
+  #saved span{display:none}.actions{gap:6px}
+  .banner{padding:17px;min-height:145px}.intro{width:61%}h1{font-size:clamp(1.45rem,6.45vw,1.9rem);line-height:1.15}
+  h1 span{display:table}.intro p{font-size:.91rem;max-width:12em}
+  .art{width:54%;right:-5%}
+  .head h2{font-size:1rem}
+  .toggle{padding:14px 70px 14px 12px;gap:10px}
+  .chev{right:9px;width:25px;height:25px}.mark{right:34px}.chev,.mark{top:30px}
+  .number{width:30px;height:30px}.question{padding-top:3px}
+}
+@media(max-width:370px){
+ .wrap{width:calc(100% - 22px)}.tabs button{font-size:.92rem;gap:5px;padding:0 4px}
+ .tabs .icon{width:16px}.actions{gap:2px}.banner{padding:14px}.intro p{max-width:10em}
+ .toggle{gap:8px;padding-left:9px;padding-right:61px}.chev{background:none;right:3px}.mark{right:27px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6C9 4 5 4 2 4.5v14C5 18 9 18 12 20c3-2 7-2 10-1.5v-14C19 4 15 4 12 6Zm0 0v14"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m6.5 7-5 5 5 5M17.5 7l5 5-5 5M14.4 4 9.6 20"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.6" cy="10.6" r="7.6"/><path d="m16.2 16.2 5 5"/></symbol>
+  <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6.7 3h10.6A1.7 1.7 0 0 1 19 4.7v15.6a.6.6 0 0 1-.95.48L12 16.32l-6.05 4.46a.6.6 0 0 1-.95-.48V4.7C5 3.76 5.76 3 6.7 3Z"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.9 13.8A9.1 9.1 0 0 1 10.2 3.1a9.1 9.1 0 1 0 10.7 10.7Z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.25"/><path d="M12 1.5V4m0 16v2.5M1.5 12H4m16 0h2.5M4.6 4.6l1.8 1.8m11.2 11.2 1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="m7 7 5-5 5 5M7 17l5 5 5-5M4 12h16"/></symbol>
+  <symbol id="i-collapse" viewBox="0 0 24 24"><path d="m7 3 5 5 5-5M7 21l5-5 5 5M4 12h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M5 16a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2"/></symbol>
+  <symbol id="i-done" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+</svg>
+<header>
+ <div class="wrap top">
+  <div class="brand">
+   <svg viewBox="0 0 42 39" width="40" height="38" aria-hidden="true">
+     <path d="M2 9Q10 7 20 13L20 36Q12 31 2 32Z" fill="#315ce8"/>
+     <path d="M40 9Q32 7 22 13L22 36Q30 31 40 32Z" fill="#315ce8"/>
+     <path d="M6 4Q13 4 20 10L20 31Q13 25 6 26Z" fill="#7595ff" stroke="var(--card)" stroke-width="1.6"/>
+     <path d="M36 4Q29 4 22 10L22 31Q29 25 36 26Z" fill="#3c65f4" stroke="var(--card)" stroke-width="1.6"/>
+     <path d="M28 6 33 4v13l-2.5-1.4L28 19Z" fill="#ffca41"/>
+   </svg>
+   Конспект
+  </div>
+  <div class="actions">
+   <button id="saved" aria-pressed="false" aria-label="Показать закладки"><svg class="icon" aria-hidden="true"><use href="#i-bookmark"></use></svg><span>Закладки</span><b class="count" id="savedCount">0</b></button>
+   <span class="divider"></span>
+   <button id="theme" class="iconBtn" aria-label="Включить тёмную тему"><svg class="icon" aria-hidden="true"><use href="#i-moon"></use></svg></button>
+  </div>
+ </div>
+</header>
+<main class="wrap">
+ <section class="banner" aria-labelledby="title">
+  <div class="intro">
+   <h1 id="title">Экзамен по <span>ПМ.04<svg aria-hidden="true" viewBox="0 0 160 14" preserveAspectRatio="none"><path fill="#ffcb40" d="M2 10C34 2 101-3 156 5Q162 7 155 10C121 7 52 9 4 14Q-2 13 2 10Z"/></svg></span></h1>
+   <p>Веб-дизайн и разработка сайтов</p>
+  </div>
+  <svg class="art" viewBox="0 0 442 224" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <g stroke="#162647" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">
+  <path d="M22 139c-12-27 21-55 51-35 22 15-1 35-12 17C48 99 68 67 114 66" stroke="#738bbf" stroke-width="2.1" stroke-dasharray="5 7"/>
+  <path d="M357 42c27-18 65-10 65 14 0 21-24 19-17 1 4-10 21-20 39-17" stroke="#738bbf" stroke-width="2" stroke-dasharray="4.5 7"/>
+  <path d="M92 195c-6 8 52 13 119 11 101-3 150-10 143-16-5-7-254-4-262 5Z" fill="#b9cdfa" stroke="none"/>
+  <g transform="rotate(4 216 181)">
+   <path d="M134 160h178l34 15-2 17-201 4c-20 0-27-30-9-36Z" fill="#315ce8"/>
+   <path d="M144 168h181l20 7c-5 5-6 12-1 17H143c-17 0-17-24 1-24Z" fill="#fffcf4"/>
+   <path d="m271 179 68-.3m-56 5 54-.2m-166-5h48" stroke="#9babca" stroke-width="1.7"/>
+   <path d="M145 192h202q6 0 3 6H143c-26 0-25-37-4-38h187l22 10c4 2 3 6-1 6H155c-10 0-10 16-10 16Z" fill="#5277fc"/>
+   <path d="M148 192q-6-10 3-16"/>
+   <path d="m305 182 16 .3-2 22-7-6-9 5Z" fill="#ffbf35" stroke-width="2.3"/>
+  </g>
+  <g transform="rotate(-5 195 162)">
+   <path d="M97 146h199c23 0 20 34 1 34H97q-6-4-1-8c4-5 4-13 0-18-5-3-3-8 1-8Z" fill="#ffbd36"/>
+   <path d="M96 154h173c16 0 16 19 1 19H96c6-7 5-14 0-19Z" fill="#fffdf3"/>
+   <path d="M106 161h96m-57 6h89m16-6h20" stroke="#bca784" stroke-width="1.7"/>
+   <path d="M267 154q12 9 2 19" fill="#ffbd36"/>
+   <path d="m126 162 19 .2-1 25-8-6-10 6Z" fill="#5678ff" stroke-width="2.3"/>
+   <path d="M100 146 139 131h184l-22 16Z" fill="#ffe184"/>
+   <path d="M281 155c9 0 11 15 1 17" stroke="#ffedac" stroke-width="3.7"/>
+  </g>
+  <g transform="rotate(7 215 88)">
+   <rect x="134" y="29" width="172" height="117" rx="12" fill="#1e335e"/>
+   <rect x="129" y="25" width="172" height="117" rx="11" fill="#fff"/>
+   <path d="M129 48V36q0-11 11-11h150q11 0 11 11v12Z" fill="#6486ff"/>
+   <g stroke-width="1.7"><circle cx="142" cy="36.5" r="3.6" fill="#ffca4c"/><circle cx="154.5" cy="36.5" r="3.6" fill="#fff"/><circle cx="167" cy="36.5" r="3.6" fill="#fff"/></g>
+   <path d="M282 36.5h8" stroke="#243966" stroke-width="2.4"/>
+   <path d="m190 78-19 16 19 15m48-31 19 16-19 15m-15-41-17 50" stroke="#355fe9" stroke-width="8"/>
+  </g>
+  <g transform="rotate(30 350 105)">
+    <path d="M338.5 54h23v80L350 161l-11.5-27Z" fill="#ffdc96"/>
+    <path d="M338.5 53h23v81l-6-4-5.5 4-6-4-5.5 4Z" fill="#ffca3c"/>
+    <path d="M354 66h6v63l-5-2Z" fill="#ff9d29" stroke="none"/>
+    <path d="M344 68v55" stroke="#fff1a7" stroke-width="3.5"/>
+    <path d="M354 65v59" stroke-width="1.8"/>
+    <path d="M338.5 55V44q0-8 8-8h7q8 0 8 8v11Z" fill="#ff8f86"/>
+    <path d="M338 53h24v13h-24Z" fill="#e1e9fc"/>
+    <path d="M346 150h8l-4 11Z" fill="#162647"/>
+  </g>
+  <g transform="rotate(-12 293 137)">
+   <path d="M274 108l48 32-19 4 9 19-12 6-10-19-14 13Z" fill="#182848"/>
+   <path d="M272 104l47 32-19 4 9 19-12 6-10-19-14 13Z" fill="#fff"/>
+  </g>
+  <path d="M83 29q3 19 19 21-16 3-19 21-4-18-19-21 16-2 19-21Z" fill="#ffcb44" stroke-width="2.6"/>
+  <path d="M385 129q2 15 15 17-13 2-15 17-3-15-15-17 12-2 15-17Z" fill="#ffce43" stroke-width="2.5"/>
+  <path d="M109 94l-9-5m15-7-5-10m1 32-12 3M318 32l5-12m4 20 12-8m-8 18 10-1" stroke="#335be7" stroke-width="3.6"/>
+  <path d="M55 175h16m-8-8v16M402 98h12m-6-6v12" stroke="#3b67ed" stroke-width="3.3"/>
+  <circle cx="36" cy="73" r="3" fill="#486df3" stroke="none"/>
+  <circle cx="366" cy="179" r="3.4" fill="#486df3" stroke="none"/>
+ </g>
+</svg>
+ </section>
+ <div class="toolbar">
+  <div class="tabs" role="tablist" aria-label="Разделы экзамена">
+    <button id="theory" role="tab" aria-selected="true" aria-controls="theory-list"><svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg>Теория <b class="count">57</b></button>
+    <button id="practice" role="tab" aria-selected="false" aria-controls="practice-list" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#i-code"></use></svg>Практика <b class="count">31</b></button>
+  </div>
+  <div class="find">
+   <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg><input id="query" type="search" aria-label="Поиск по тексту или номеру вопроса" placeholder="Поиск по вопросам" autocomplete="off" spellcheck="false">
+   <kbd aria-hidden="true">/</kbd>
+   <button class="iconBtn" id="clear" aria-label="Очистить поиск" hidden><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button>
+  </div>
+  <button id="expand"><svg class="icon" aria-hidden="true"><use href="#i-expand"></use></svg><span>Развернуть все</span></button>
+ </div>
+ <div id="status" role="status" class="visually-hidden"></div>
+ <section id="theory-list" role="tabpanel" aria-labelledby="theory" class="list"></section>
+ <section id="practice-list" role="tabpanel" aria-labelledby="practice" class="list" hidden></section>
+ <div id="empty" hidden>
+   <div id="emptyIcon"></div><h2></h2><p></p><button id="reset"></button>
+ </div>
+ <noscript>Для просмотра вопросов и ответов включите JavaScript в браузере.</noscript>
+</main>
+<button id="up" class="iconBtn" title="К началу" aria-label="К началу" hidden><svg class="icon" aria-hidden="true"><use href="#i-chevron"></use></svg></button>
+<template id="row">
+ <article>
+   <div class="head">
+    <h2><button class="toggle" aria-expanded="false"><span class="number"></span><span class="question"></span><span class="chev"><svg class="icon" aria-hidden="true"><use href="#i-chevron"></use></svg></span></button></h2>
+    <button class="mark iconBtn" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-bookmark"></use></svg></button>
+   </div>
+   <div class="answer" hidden></div>
+ </article>
+</template>
+<script id="data" type="application/json">
+[
+ [
+  {
+   "question": "Аудит юзабилити веб-сайта, тестирование и документирование.",
+   "answer": "<p><strong>Аудит юзабилити<\/strong> — проверка того, насколько легко посетитель может выполнить задачу на сайте. Эксперт проходит ключевые сценарии, изучает навигацию, подписи, обратную связь и доступность.<\/p><ul><li><strong>Тестирование.<\/strong> Дайте участнику конкретное задание, например «Найдите расписание на пятницу». Не подсказывайте путь. Отметьте время, число ошибок и то, удалось ли получить результат без помощи.<\/li><li><strong>Документирование.<\/strong> Для каждой проблемы запишите устройство, шаги, ожидаемый и фактический результат. Приложите снимок экрана, укажите серьёзность и предложите исправление.<\/li><li><strong>Повторная проверка.<\/strong> После исправления проведите тот же тест и сравните результаты.<\/li><\/ul><p>Например, если посетители ищут расписание только в меню «Ученикам», стоит добавить туда прямую ссылку и проверить, стало ли меньше ошибок.<\/p>"
+  },
+  {
+   "question": "Визуализация элементов интерфейса (Header, Footer, слайдер).",
+   "answer": "<p><strong>Header<\/strong> — верхняя часть страницы или раздела. В шапке сайта обычно показывают логотип со ссылкой на главную, меню и главное действие. На узком экране длинное меню можно свернуть в подписанную кнопку.<\/p><p><strong>Footer<\/strong> — нижняя часть страницы или раздела. В подвале сайта удобно разместить контакты, дополнительные ссылки и сведения об авторских правах. Связанные ссылки группируют под заголовками.<\/p><p><strong>Слайдер<\/strong> показывает элементы по очереди. В макете продумывают область слайда, подпись, индикатор текущей позиции и кнопки переключения. Для автоматической смены нужна пауза. Управление должно работать с клавиатуры.<\/p>"
+  },
+  {
+   "question": "Два типа графики на веб-сайтах (векторная и растровая).",
+   "answer": "<p><strong>Векторная графика<\/strong> описывает изображение с помощью фигур, линий, кривых и заливок. Её можно масштабировать без потери резкости контуров. Типичный формат — SVG. Он подходит для логотипов, схем и иконок.<\/p><p><strong>Растровая графика<\/strong> состоит из сетки пикселей. При сильном увеличении становится заметна пикселизация. Для фотографий подходят JPEG, WebP и AVIF, для снимков экрана и изображений с прозрачностью часто используют PNG.<\/p><p>Размер файла зависит от содержимого. Простая иконка обычно компактнее в SVG, а фотография с множеством оттенков — в сжатом растровом формате.<\/p>"
+  },
+  {
+   "question": "Как строится адаптивная блочная вёрстка? Объясните подходы mobile-first и desktop-first, роль медиазапросов, относительных единиц (%, rem, vw/vh, fr, clamp()) и minmax() в Grid.",
+   "answer": "<p><strong>Адаптивную вёрстку<\/strong> строят из блоков, которые меняют размер, переносятся или перестраиваются, когда содержимому становится тесно.<\/p><ul><li><strong>Mobile-first.<\/strong> Сначала пишут стили для узкого экрана, затем расширяют раскладку через <code>@media (min-width: …)<\/code>.<\/li><li><strong>Desktop-first.<\/strong> Сначала описывают широкий макет и упрощают его через <code>@media (max-width: …)<\/code>.<\/li><li><strong>Единицы.<\/strong> <code>%<\/code> зависит от свойства и опорного размера, <code>rem<\/code> — от шрифта корневого элемента. <code>1vw<\/code> и <code>1vh<\/code> составляют по 1% ширины и высоты области просмотра. В Grid единица <code>fr<\/code> задаёт долю свободного пространства.<\/li><li><strong>Функции.<\/strong> <code>clamp(минимум, желаемое, максимум)<\/code> ограничивает плавно меняющееся значение. <code>minmax()<\/code> задаёт границы размера колонки или строки.<\/li><\/ul><div class=\"snippet\"><div class=\"codebar\"><span>CSS<\/span><button class=\"copy\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-copy\"><\/use><\/svg>Копировать<\/button><\/div><pre tabindex=\"0\"><code>.cards {\n  display: grid;\n  gap: 1rem;\n  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));\n}\nh1 { font-size: clamp(1.5rem, 4vw, 3rem); }\n@media (min-width: 48rem) {\n  .cards { gap: 2rem; }\n}<\/code><\/pre><\/div>"
+  },
+  {
+   "question": "Как управлять событиями: preventDefault vs stopPropagation, удаление обработчика, пассивные обработчики и CustomEvent.",
+   "answer": "<p><strong><code>preventDefault()<\/code><\/strong> отменяет стандартное действие браузера, если событие допускает отмену. Например, у формы можно остановить отправку. Само событие продолжает распространяться.<\/p><p><strong><code>stopPropagation()<\/code><\/strong> прекращает дальнейшее распространение события по дереву. Остальные слушатели на том же элементе могут сработать. Для их остановки есть <code>stopImmediatePropagation()<\/code>.<\/p><p>Для удаления передайте в <code>removeEventListener<\/code> тот же тип события, ту же функцию и такое же значение <code>capture<\/code>. Опция <code>passive: true<\/code> обещает браузеру, что слушатель не будет отменять действие. Это полезно, например, при обработке прокрутки касанием.<\/p><p><strong>CustomEvent<\/strong> передаёт собственное событие приложения. Поле <code>detail<\/code> содержит данные.<\/p><div class=\"snippet\"><div class=\"codebar\"><span>JavaScript<\/span><button class=\"copy\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-copy\"><\/use><\/svg>Копировать<\/button><\/div><pre tabindex=\"0\"><code>const onSave = event =&gt; console.log(event.detail.id);\ndocument.addEventListener('saved', onSave);\ndocument.dispatchEvent(new CustomEvent('saved', {\n  detail: { id: 7 }\n})); // 7\ndocument.removeEventListener('saved', onSave);<\/code><\/pre><\/div><a class=\"source\" href=\"https://developer.mozilla.org/ru/docs/Web/API/EventTarget/addEventListener\" target=\"_blank\" rel=\"noopener noreferrer\">MDN · addEventListener<\/a>"
+  },
+  {
+   "question": "Какие инструменты используются для создания веб-дизайна?",
+   "answer": "<p>Инструменты выбирают по этапу работы.<\/p><ul><li><strong>Figma или Penpot<\/strong> помогают собрать сетку, компоненты, макеты экранов и интерактивный прототип.<\/li><li><strong>Illustrator или Inkscape<\/strong> используют для векторных иконок и логотипов. <strong>Photoshop или GIMP<\/strong> — для обработки фотографий.<\/li><li><strong>Графические доски<\/strong> вроде FigJam подходят для карты сайта и схем переходов.<\/li><li><strong>DevTools<\/strong> позволяют проверить готовую вёрстку на разных размерах экрана, изучить стили и доступность элементов.<\/li><\/ul>"
+  },
+  {
+   "question": "Какие основные принципы следует учитывать при разработке эффективного веб-дизайна?",
+   "answer": "<p>Эффективный дизайн помогает человеку быстро понять, где он находится, что может сделать и что произошло после действия.<\/p><ul><li>Выделяйте главное размером, контрастом и свободным пространством.<\/li><li>Используйте привычную навигацию, понятные названия и единообразные компоненты.<\/li><li>Предусматривайте состояния загрузки, успеха и ошибки. Объясняйте, как исправить ввод.<\/li><li>Проверяйте читаемость, контраст, клавиатурный фокус и удобство на узких экранах.<\/li><li>Тестируйте ключевой сценарий на пользователях. Для каталога показательным заданием будет поиск конкретного товара и оформление заказа.<\/li><\/ul>"
+  },
+  {
+   "question": "Какие основные шаги следует выполнить при разработке веб-дизайна?",
+   "answer": "<p><strong>1. Исследование.<\/strong> Определяют аудиторию, цель сайта и задачи пользователей. Изучают материалы и похожие продукты.<\/p><p><strong>2. Структура.<\/strong> Составляют карту страниц, навигацию и маршруты пользователя. Делают черновые схемы экранов.<\/p><p><strong>3. Концепция.<\/strong> Подбирают типографику, палитру и стиль изображений. Проверяют их на одном ключевом экране.<\/p><p><strong>4. Макеты.<\/strong> Создают компоненты, их состояния и адаптивные версии страниц. Соединяют экраны в прототип.<\/p><p><strong>5. Проверка и передача.<\/strong> Тестируют сценарии, вносят правки и передают разработчику макеты, ресурсы и правила поведения элементов.<\/p>"
+  },
+  {
+   "question": "Модели цвета в теории дизайна (RGB, CMYK, Pantone).",
+   "answer": "<p><strong>RGB<\/strong> смешивает красный, зелёный и синий свет. В восьмибитной записи каждый канал принимает значения от 0 до 255. Все каналы на максимуме дают белый. Для экранов и CSS часто используют sRGB.<\/p><p><strong>CMYK<\/strong> описывает печать голубой, пурпурной, жёлтой и чёрной красками. Краска поглощает часть отражённого света. Результат зависит от бумаги, оборудования и цветового профиля.<\/p><p><strong>Pantone<\/strong> — система стандартизованных цветовых образцов. Выбранный номер помогает согласовать фирменный цвет с типографией. Для сайта подбирают экранный эквивалент и проверяют его визуально, поскольку цветовые охваты различаются.<\/p>"
+  },
+  {
+   "question": "Объясните нормальный поток документа (normal flow): как располагаются блочные и строчные элементы, что такое схлопывание внешних отступов (margin collapsing) и когда оно происходит.",
+   "answer": "<p><strong>Нормальный поток<\/strong> — базовый порядок размещения содержимого документа. В обычном горизонтальном письме блочные боксы идут друг под другом, а строчные располагаются в строке рядом и переносятся при нехватке места.<\/p><p><strong>Схлопывание отступов<\/strong> происходит, когда соприкасающиеся вертикальные <code>margin<\/code> блоков в одном контексте блочного форматирования объединяются. Между соседними блоками с отступами 24 и 16 пикселей останется 24 пикселя. Для одного положительного и одного отрицательного отступа берут их сумму.<\/p><p>Отступы могут схлопнуться и у родителя с первым или последним ребёнком при отсутствии разделяющих границ, внутренних отступов и других препятствий, а также у пустого блока. У соседних flex- или grid-элементов такого эффекта нет.<\/p><a class=\"source\" href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Box_model/Margin_collapsing\" target=\"_blank\" rel=\"noopener noreferrer\">MDN · Схлопывание отступов<\/a>"
+  },
+  {
+   "question": "Объясните прототипное наследование: цепочка прототипов, prototype vs __proto__, что делает оператор new.",
+   "answer": "<p>Когда у объекта нет собственного свойства, JavaScript ищет его в прототипе, затем в прототипе прототипа и так далее до <code>null<\/code>.<\/p><p>У функции-конструктора <code>prototype<\/code> — объект, который обычно станет прототипом новых экземпляров. Устаревший аксессор <code>__proto__<\/code> открывает доступ к фактическому прототипу объекта. Для чтения предпочтителен <code>Object.getPrototypeOf()<\/code>.<\/p><p>Оператор <code>new<\/code> создаёт объект, связывает его с прототипом, вызывает конструктор с этим объектом в <code>this<\/code> и возвращает экземпляр. Если конструктор явно вернул другой объект, результатом станет он.<\/p><div class=\"snippet\"><div class=\"codebar\"><span>JavaScript<\/span><button class=\"copy\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-copy\"><\/use><\/svg>Копировать<\/button><\/div><pre tabindex=\"0\"><code>function Student(name) { this.name = name; }\nStudent.prototype.hello = function () {\n  return 'Привет, ' + this.name;\n};\nconst student = new Student('Ира');\nconsole.log(student.hello()); // Привет, Ира\nconsole.log(Object.getPrototypeOf(student) === Student.prototype); // true<\/code><\/pre><\/div>"
+  },
+  {
+   "question": "Объясните работу с объектами: this в методах, доступ через точку и скобки, деструктуризация, Object.keys/values/entries, freeze/seal и их ограничения.",
+   "answer": "<p>В вызове <code>user.greet()<\/code> значением <code>this<\/code> внутри обычного метода будет объект перед точкой. Если передать метод отдельно, эта связь может потеряться. Стрелочная функция берёт <code>this<\/code> из окружающей области.<\/p><p>Через точку обращаются по известному имени, а скобки принимают выражение. Деструктуризация извлекает значения в переменные. <code>Object.keys<\/code>, <code>Object.values<\/code> и <code>Object.entries<\/code> возвращают массивы собственных перечисляемых строковых ключей, значений и пар соответственно.<\/p><div class=\"snippet\"><div class=\"codebar\"><span>JavaScript<\/span><button class=\"copy\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-copy\"><\/use><\/svg>Копировать<\/button><\/div><pre tabindex=\"0\"><code>const user = { name: 'Лена', age: 20 };\nconst key = 'age';\nconst { name, age: years } = user;\nconsole.log(user.name, user[key], years);\nconsole.log(Object.entries(user)); // [['name', 'Лена'], ['age', 20]]<\/code><\/pre><\/div><p><code>Object.seal()<\/code> запрещает добавлять и удалять свойства и менять их конфигурацию. Значения доступных для записи полей менять можно. <code>Object.freeze()<\/code> дополнительно делает собственные поля данных доступными только для чтения. Обе операции поверхностные, вложенные объекты нужно защищать отдельно.<\/p><a class=\"source\" href=\"https://developer.mozilla.org/ru/docs/Web/JavaScript/Reference/Global_Objects/Object/freeze\" target=\"_blank\" rel=\"noopener noreferrer\">MDN · Object.freeze<\/a>"
+  },
+  {
+   "question": "Объясните работу слушателя событий addEventListener на примере.",
+   "answer": "<p>Метод <strong><code>addEventListener<\/code><\/strong> регистрирует функцию, которую браузер вызовет при указанном событии. Передают имя события без префикса <code>on<\/code>, ссылку на функцию и при необходимости параметры.<\/p><div class=\"snippet\"><div class=\"codebar\"><span>HTML<\/span><button class=\"copy\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-copy\"><\/use><\/svg>Копировать<\/button><\/div><pre tabindex=\"0\"><code>&lt;button id=\"go\"&gt;Начать&lt;/button&gt;\n&lt;script&gt;\n  const button = document.querySelector('#go');\n  function start(event) {\n    event.currentTarget.textContent = 'Готово';\n  }\n  button.addEventListener('click', start, { once: true });\n&lt;/script&gt;<\/code><\/pre><\/div><p>При первом нажатии браузер передаст объект события в <code>start<\/code>. Свойство <code>currentTarget<\/code> указывает на кнопку со слушателем. Благодаря <code>once: true<\/code> повторные нажатия уже не вызовут эту функцию.<\/p>"
+  },
+  {
+   "question": "Объясните разницу между блочными, строчными и строчно-блочными элементами на уровне HTML. Приведите примеры и расскажите, как это связано с CSS-свойством display.",
+   "answer": "<p>HTML определяет смысл и допустимое содержимое элементов. Браузер задаёт им начальное оформление, а CSS-свойство <strong><code>display<\/code><\/strong> управляет их поведением в раскладке.<\/p><ul><li><strong><code>block<\/code><\/strong>. Элементы вроде <code>&lt;div&gt;<\/code> и <code>&lt;p&gt;<\/code> в обычном потоке начинаются с новой строки и при автоматической ширине обычно занимают доступное место.<\/li><li><strong><code>inline<\/code><\/strong>. Элементы вроде <code>&lt;span&gt;<\/code> и <code>&lt;a&gt;<\/code> располагаются внутри текста. У обычных незамещаемых строчных элементов <code>width<\/code> и <code>height<\/code> не задают размер бокса.<\/li><li><strong><code>inline-block<\/code><\/strong>. Бокс остаётся внутри строки, но принимает ширину и высоту. Например, <code>a { display: inline-block; padding: 8px; }<\/code>.<\/li><\/ul><p>Смена <code>display<\/code> у ссылки сохраняет её смысл и поведение в HTML.<\/p>"
+  },
+  {
+   "question": "Особенности технического задания на разработку сайта.",
+   "answer": "<p><strong>Техническое задание (ТЗ)<\/strong> фиксирует ожидаемый результат и условия приёмки сайта. Его согласуют заказчик и исполнитель.<\/p><ul><li>Указывают цели проекта, аудиторию, структуру страниц, роли и сценарии.<\/li><li>Описывают функции, данные, интеграции, поведение при ошибках и требования к содержимому.<\/li><li>Определяют требования к дизайну, адаптивности, доступности, совместимости, производительности и защите данных.<\/li><li>Согласуют сроки, этапы, состав передаваемых файлов и проверяемые критерии приёмки.<\/li><\/ul><p>Пример критерия — при ширине экрана 360 пикселей посетитель может заполнить и отправить форму без горизонтальной прокрутки страницы.<\/p>"
+  },
+  {
+   "question": "Охарактеризуйте основные этапы разработки сайта.",
+   "answer": "<p><strong>Анализ и планирование.<\/strong> Уточняют задачу, аудиторию, ограничения и критерии приёмки. Составляют ТЗ и план работ.<\/p><p><strong>Проектирование и дизайн.<\/strong> Создают структуру сайта, прототипы, макеты и состояния компонентов. Определяют модель данных и интерфейсы обмена.<\/p><p><strong>Реализация.<\/strong> Верстают страницы, добавляют клиентскую логику, при необходимости настраивают сервер и базу данных. Наполняют сайт материалами.<\/p><p><strong>Тестирование и запуск.<\/strong> Проверяют функции, доступность, скорость и совместимость. Настраивают домен и HTTPS, публикуют и проверяют рабочий сайт.<\/p><p><strong>Сопровождение.<\/strong> Наблюдают за ошибками, обновляют содержимое и зависимости, проверяют резервные копии.<\/p>"
+  },
+  {
+   "question": "Перечислите все виды условных конструкций JS с примерами.",
+   "answer": "<p><strong><code>if<\/code><\/strong> выполняет блок при истинном условии. <strong><code>else<\/code><\/strong> добавляет запасной вариант. Цепочка <strong><code>else if<\/code><\/strong> проверяет несколько условий по порядку, срабатывает первая подходящая ветка. Проверки можно вкладывать друг в друга.<\/p><div class=\"snippet\"><div class=\"codebar\"><span>JavaScript<\/span><button class=\"copy\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-copy\"><\/use><\/svg>Копировать<\/button><\/div><pre tabindex=\"0\"><code>const score = 82;\nif (score &gt;= 60) console.log('Зачёт');\nif (score &gt;= 90) console.log('Отлично');\nelse if (score &gt;= 75) console.log('Хорошо');\nelse console.log('Нужно повторить');<\/code><\/pre><\/div><p><strong><code>switch<\/code><\/strong> сопоставляет значение с вариантами <code>case<\/code> по строгому равенству. <code>break<\/code> завершает ветку, <code>default<\/code> задаёт запасное действие.<\/p><div class=\"snippet\"><div class=\"codebar\"><span>JavaScript<\/span><button class=\"copy\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-copy\"><\/use><\/svg>Копировать<\/button><\/div><pre tabindex=\"0\"><code>const day = 6;\nswitch (day) {\n  case 6:\n  case 7: console.log('Выходной'); break;\n  default: console.log('Будний день');\n}<\/code><\/pre><\/div><p><strong>Тернарный оператор<\/strong> выбирает одно из двух выражений. Логические операторы тоже позволяют условно вычислить правую часть.<\/p><div class=\"snippet\"><div class=\"codebar\"><span>JavaScript<\/span><button class=\"copy\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-copy\"><\/use><\/svg>Копировать<\/button><\/div><pre tabindex=\"0\"><code>const result = score &gt;= 60 ? 'Сдано' : 'Пересдача';\nconst input = '';\nconst label = input || 'Гость';  // Гость\nconst value = input ?? 'Гость';  // пустая строка\nscore &gt;= 90 &amp;&amp; console.log('Отличный результат');<\/code><\/pre><\/div>"
+  },
+  {
+   "question": "Подробно объяснить файловую структуру сайта, её необходимость и правила.",
+   "answer": "<p><strong>Файловая структура<\/strong> задаёт, где находятся страницы, стили, сценарии и ресурсы. Благодаря ей проще найти файл, переиспользовать общую разметку и перенести сайт на сервер.<\/p><ul><li><code>index.html<\/code> — стартовая страница. В <code>pages/<\/code> можно хранить внутренние страницы, например <code>pages/about.html<\/code>.<\/li><li><code>css/main.css<\/code> — стили, <code>js/main.js<\/code> — сценарии. Общие фрагменты выделяют в отдельные модули.<\/li><li><code>assets/images/<\/code> и <code>assets/fonts/<\/code> — изображения и шрифты. В проектах со сборкой часто разделяют исходники <code>src/<\/code> и готовый результат <code>dist/<\/code>.<\/li><\/ul><p>Имена делают короткими и понятными, без пробелов, с единым регистром. Проверяют относительные пути и регистр букв. Серверные секреты держат за пределами общедоступной папки.<\/p><div class=\"snippet\"><div class=\"codebar\"><span>HTML<\/span><button class=\"copy\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-copy\"><\/use><\/svg>Копировать<\/button><\/div><pre tabindex=\"0\"><code>&lt;!-- Подключение из pages/about.html --&gt;\n&lt;link rel=\"stylesheet\" href=\"../css/main.css\"&gt;\n&lt;script src=\"../js/main.js\" defer&gt;&lt;/script&gt;<\/code><\/pre><\/div>"
+  },
+  {
+   "question": "Приведите практические примеры на все возможные виды циклов JS.",
+   "answer": "<p><strong><code>for<\/code><\/strong> подходит для счётчика. <strong><code>while<\/code><\/strong> проверяет условие до тела, <strong><code>do...while<\/code><\/strong> — после, поэтому выполняется хотя бы один раз.<\/p><div class=\"snippet\"><div class=\"codebar\"><span>JavaScript<\/span><button class=\"copy\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-copy\"><\/use><\/svg>Копировать<\/button><\/div><pre tabindex=\"0\"><code>for (let i = 1; i &lt;= 3; i++) console.log(i);\n\nlet stock = 2;\nwhile (stock &gt; 0) {\n  console.log('Выдаём товар');\n  stock--;\n}\n\nlet step = 0;\ndo { step++; } while (step &lt; 3);<\/code><\/pre><\/div><p><strong><code>for...of<\/code><\/strong> перебирает значения итерируемого объекта. <strong><code>for...in<\/code><\/strong> перебирает перечисляемые строковые ключи, в том числе унаследованные. <strong><code>for await...of<\/code><\/strong> позволяет ждать очередного значения в асинхронном коде.<\/p><div class=\"snippet\"><div class=\"codebar\"><span>JavaScript<\/span><button class=\"copy\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-copy\"><\/use><\/svg>Копировать<\/button><\/div><pre tabindex=\"0\"><code>for (const name of ['Аня', 'Ира']) console.log(name);\nconst prices = { tea: 80, coffee: 120 };\nfor (const key in prices) {\n  if (Object.hasOwn(prices, key)) console.log(key, prices[key]);\n}\nasync function printResults() {\n  for await (const item of [Promise.resolve(5), Promise.resolve(7)]) {\n    console.log(item);\n  }\n}\nprintResults();<\/code><\/pre><\/div><p><code>break<\/code> завершает цикл, <code>continue<\/code> пропускает остаток текущей итерации. Метод массива <code>forEach<\/code> тоже выполняет перебор, но не поддерживает выход через <code>break<\/code>.<\/p>"
+  },
+  {
+   "question": "Разберите ключевые методы массивов (map, filter, reduce, sort, splice, slice): что возвращают, мутируют ли исходный массив, когда какой уместен.",
+   "answer": "<ul><li><strong><code>map(fn)<\/code><\/strong> возвращает новый массив результатов преобразования. Подходит для получения цен из списка товаров.<\/li><li><strong><code>filter(fn)<\/code><\/strong> возвращает новый массив элементов, прошедших проверку. Так можно выбрать товары в наличии.<\/li><li><strong><code>reduce(fn, initial)<\/code><\/strong> возвращает итоговый аккумулятор, например сумму или объект.<\/li><li><strong><code>sort(compare)<\/code><\/strong> сортирует исходный массив и возвращает ссылку на него. Для чисел по возрастанию передают <code>(a, b) =&gt; a - b<\/code>.<\/li><li><strong><code>splice(start, count, ...items)<\/code><\/strong> меняет исходный массив, удаляя или вставляя элементы. Возвращает массив удалённых элементов.<\/li><li><strong><code>slice(start, end)<\/code><\/strong> возвращает поверхностную копию участка до <code>end<\/code>, не включая эту позицию.<\/li><\/ul><p>Из шести методов сами меняют исходный массив только <code>sort<\/code> и <code>splice<\/code>. Переданный обработчик может отдельно изменить объекты внутри массива.<\/p>"
+  },
+  {
+   "question": "Разберите ключевые методы массивов JavaScript (map, filter, reduce, sort, splice, slice): что возвращают, мутируют ли исходный массив, когда какой уместен.",
+   "answer": "<p>На примере легко увидеть, что возвращает каждый метод и что остаётся в исходном массиве.<\/p><div class=\"snippet\"><div class=\"codebar\"><span>JavaScript<\/span><button class=\"copy\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-copy\"><\/use><\/svg>Копировать<\/button><\/div><pre tabindex=\"0\"><code>const a = [3, 1, 2];\nconsole.log(a.map(x =&gt; x * 2));          // [6, 2, 4]\nconsole.log(a.filter(x =&gt; x &gt; 1));       // [3, 2]\nconsole.log(a.reduce((s, x) =&gt; s + x, 0)); // 6\nconsole.log(a.slice(0, 2));              // [3, 1]\nconsole.log(a);                          // [3, 1, 2]\nconsole.log(a.sort((x, y) =&gt; x - y));    // [1, 2, 3]\nconsole.log(a.splice(1, 1, 8));          // [2]\nconsole.log(a);                          // [1, 8, 3]<\/code><\/pre><\/div><p>Для преобразования, отбора и копирования части массива используют <code>map<\/code>, <code>filter<\/code> и <code>slice<\/code>. Каждый создаёт новый массив. Для накопления итога используют <code>reduce<\/code>. Он возвращает накопленное значение.<\/p><p><code>sort<\/code> меняет порядок на месте и возвращает тот же массив, а <code>splice<\/code> меняет его состав и возвращает удалённые элементы. Чтобы сохранить исходный порядок при сортировке, можно взять копию через <code>[...a].sort(...)<\/code>.<\/p>"
+  },
+  {
+   "question": "Специфика Bootstrap: философия, размер итогового CSS, скорость разработки, поддерживаемость. В каких проектах уместен?",
+   "answer": "<p><strong>Bootstrap<\/strong> — CSS-фреймворк с адаптивной сеткой, готовыми компонентами и служебными классами для отступов, цветов и выравнивания. Для части интерактивных компонентов предусмотрен JavaScript.<\/p><p>Готовые стили ускоряют создание прототипов, личных кабинетов и административных панелей. Общие правила упрощают поддержку командой. При большом количестве переопределений становится трудно обновлять фреймворк.<\/p><p>Полная сборка содержит и неиспользуемые компоненты. Размер зависит от версии, выбранных модулей, минификации и сжатия при передаче. Его можно уменьшить выборочным импортом Sass-модулей и проверить на вкладке Network в DevTools. Для небольшой страницы с уникальным дизайном стоит сравнить этот объём с собственными стилями.<\/p><a class=\"source\" href=\"https://getbootstrap.com/docs/5.3/customize/optimize/\" target=\"_blank\" rel=\"noopener noreferrer\">Bootstrap · Оптимизация сборки<\/a>"
+  },
+  {
+   "question": "Сравните Flexbox и Grid: для каких задач предназначен каждый, как работают оси, выравнивание и перенос. Приведите примеры, где один явно предпочтительнее другого.",
+   "answer": "<p><strong>Flexbox<\/strong> организует элементы вдоль одной главной оси. Её направление задаёт <code>flex-direction<\/code>, поперечная ось перпендикулярна ей. <code>justify-content<\/code> распределяет место вдоль главной оси, <code>align-items<\/code> выравнивает элементы поперёк. При <code>flex-wrap: wrap<\/code> каждая строка распределяет пространство самостоятельно. Это удобно для меню и ряда кнопок.<\/p><p><strong>Grid<\/strong> одновременно задаёт строки и колонки. Элементы размещаются по ячейкам или занимают несколько треков. <code>justify-items<\/code> выравнивает их внутри ячеек вдоль строчной оси, <code>align-items<\/code> — вдоль блочной. Для каталога удобно сохранять одинаковые границы колонок во всех рядах.<\/p><div class=\"snippet\"><div class=\"codebar\"><span>CSS<\/span><button class=\"copy\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-copy\"><\/use><\/svg>Копировать<\/button><\/div><pre tabindex=\"0\"><code>.menu { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }\n.catalog {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));\n  gap: 1rem;\n}<\/code><\/pre><\/div>"
+  },
+  {
+   "question": "Сравните var, let и const: область видимости и правила переприсваивания. Почему в современном коде почти всегда используют let/const?",
+   "answer": "<ul><li><strong><code>var<\/code><\/strong> имеет область функции или внешнего скрипта. Вложенный блок <code>if<\/code> её не ограничивает. Переменную можно повторно объявить через <code>var<\/code> и переприсвоить. До строки объявления чтение обычно даёт <code>undefined<\/code>.<\/li><li><strong><code>let<\/code><\/strong> видна в пределах блока. Значение можно менять, а повторно объявить имя в том же блоке нельзя.<\/li><li><strong><code>const<\/code><\/strong> тоже имеет блочную область. При обычном объявлении требуется начальное значение, переприсваивание запрещено. Содержимое объекта или массива может изменяться.<\/li><\/ul><p>До инициализации <code>let<\/code> и <code>const<\/code> действуют ограничения временной мёртвой зоны. Попытка чтения вызовет <code>ReferenceError<\/code>. Обычно выбирают <code>const<\/code>, а для счётчиков и других меняющихся значений — <code>let<\/code>.<\/p>"
+  },
+  {
+   "question": "Сравните обычные и стрелочные функции: this, arguments, возможность быть конструктором.",
+   "answer": "<p>У <strong>обычной функции<\/strong> значение <code>this<\/code> определяется способом вызова. Она получает свой объект <code>arguments<\/code>. Обычная функция, созданная через <code>function<\/code>, может быть конструктором при вызове через <code>new<\/code>.<\/p><p><strong>Стрелочная функция<\/strong> берёт <code>this<\/code> и, если он существует, <code>arguments<\/code> из внешней области. Вызывать её с <code>new<\/code> нельзя. Для переменного числа параметров удобно использовать <code>...args<\/code>.<\/p><div class=\"snippet\"><div class=\"codebar\"><span>JavaScript<\/span><button class=\"copy\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-copy\"><\/use><\/svg>Копировать<\/button><\/div><pre tabindex=\"0\"><code>const team = {\n  title: 'Веб',\n  members: ['Аня', 'Олег'],\n  labels() {\n    return this.members.map(name =&gt; this.title + ' — ' + name);\n  }\n};\nconsole.log(team.labels()); // ['Веб — Аня', 'Веб — Олег']<\/code><\/pre><\/div><p>Здесь метод получает объект <code>team<\/code> при вызове. Стрелка внутри <code>map<\/code> сохраняет этот же <code>this<\/code>.<\/p>"
+  },
+  {
+   "question": "Сравните способы итерации (for, for...in, for...of, forEach) и объясните, для каких структур предназначен каждый.",
+   "answer": "<ul><li><strong><code>for<\/code><\/strong> удобен, когда важны индекс, направление или шаг. Можно прервать цикл с помощью <code>break<\/code>.<\/li><li><strong><code>for...in<\/code><\/strong> перебирает перечисляемые строковые ключи объекта, включая унаследованные. Для собственных ключей добавляют <code>Object.hasOwn<\/code>.<\/li><li><strong><code>for...of<\/code><\/strong> получает значения итерируемых объектов — массивов, строк, Set. У Map каждое значение итерации представляет пару ключа и значения.<\/li><li><strong><code>forEach<\/code><\/strong> у массива вызывает функцию для каждого существующего элемента и возвращает <code>undefined<\/code>. Удобен для побочных действий. Из него нельзя выйти через <code>break<\/code>, и сам метод не ждёт завершения асинхронных обработчиков.<\/li><\/ul><div class=\"snippet\"><div class=\"codebar\"><span>JavaScript<\/span><button class=\"copy\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-copy\"><\/use><\/svg>Копировать<\/button><\/div><pre tabindex=\"0\"><code>const a = ['А', 'Б'];\nfor (let i = a.length - 1; i &gt;= 0; i--) console.log(a[i]);\nfor (const key in { id: 7 }) console.log(key);\nfor (const value of a) console.log(value);\na.forEach((value, i) =&gt; console.log(i, value));<\/code><\/pre><\/div>"
+  },
+  {
+   "question": "Сравните функциональные и классовые компоненты.",
+   "answer": "<p>В <strong>React<\/strong> оба вида компонентов принимают входные данные <code>props<\/code> и описывают интерфейс.<\/p><p><strong>Функциональный компонент<\/strong> — функция, возвращающая JSX. Для состояния и связи с внешними системами используют хуки, например <code>useState<\/code> и <code>useEffect<\/code>.<\/p><p><strong>Классовый компонент<\/strong> наследуется от <code>React.Component<\/code> и возвращает JSX из <code>render()<\/code>. Данные доступны через <code>this.props<\/code> и <code>this.state<\/code>, обновления выполняют через <code>this.setState()<\/code>. Для жизненного цикла есть методы вроде <code>componentDidMount<\/code>.<\/p><div class=\"snippet\"><div class=\"codebar\"><span>JSX<\/span><button class=\"copy\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-copy\"><\/use><\/svg>Копировать<\/button><\/div><pre tabindex=\"0\"><code>function Hello({ name }) {\n  return &lt;h1&gt;Привет, {name}!&lt;/h1&gt;;\n}\n\nclass HelloClass extends React.Component {\n  render() {\n    return &lt;h1&gt;Привет, {this.props.name}!&lt;/h1&gt;;\n  }\n}<\/code><\/pre><\/div><p>В новом коде обычно выбирают функции. Классовые компоненты поддерживаются, поэтому их полезно понимать при работе с существующими проектами.<\/p><a class=\"source\" href=\"https://react.dev/reference/react/Component\" target=\"_blank\" rel=\"noopener noreferrer\">React · Классовые компоненты<\/a>"
+  },
+  {
+   "question": "Типы данных JavaScript: примитивы vs ссылочные типы, разница при копировании и передаче в функции, typeof/null/NaN, а также неявное приведение и разницу ==/===.",
+   "answer": "<p><strong>Семь примитивных типов<\/strong> — <code>string<\/code>, <code>number<\/code>, <code>bigint<\/code>, <code>boolean<\/code>, <code>undefined<\/code>, <code>symbol<\/code> и <code>null<\/code>. Примитивы неизменяемы. Объекты, включая массивы и функции, имеют идентичность.<\/p><p>При присваивании и передаче в функцию копируется значение. Для объекта копируется ссылка, поэтому изменение поля видно через обе переменные. Переприсваивание самого параметра внешнюю переменную не меняет.<\/p><div class=\"snippet\"><div class=\"codebar\"><span>JavaScript<\/span><button class=\"copy\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-copy\"><\/use><\/svg>Копировать<\/button><\/div><pre tabindex=\"0\"><code>const a = { n: 1 };\nconst b = a;\nb.n++;\nconsole.log(a.n);              // 2\nconsole.log(typeof null);      // 'object' — историческая особенность\nconsole.log(typeof NaN);       // 'number'\nconsole.log(Number.isNaN(NaN)); // true\nconsole.log('5' + 1, '5' - 1); // '51', 4\nconsole.log(5 == '5', 5 === '5'); // true, false<\/code><\/pre><\/div><p><code>==<\/code> может приводить типы, <code>===<\/code> сравнивает без приведения. Два разных объекта с одинаковыми полями не равны по ссылке. <code>NaN<\/code> не равен даже самому себе, для проверки подходит <code>Number.isNaN<\/code>.<\/p>"
+  },
+  {
+   "question": "Цветовой круг Иттена.",
+   "answer": "<p><strong>Круг Иттена<\/strong> — схема из 12 цветов, которая помогает подбирать сочетания. В традиционной художественной модели три основных цвета — жёлтый, красный и синий. Смешение соседних основных даёт оранжевый, фиолетовый и зелёный. Между основными и вторичными находятся ещё шесть промежуточных оттенков.<\/p><ul><li><strong>Аналоговая схема<\/strong> объединяет соседние оттенки, например синий, сине-зелёный и зелёный.<\/li><li><strong>Комплементарная пара<\/strong> расположена напротив, например синий и оранжевый.<\/li><li><strong>Триада<\/strong> соединяет три равноудалённых цвета.<\/li><\/ul><p>На сайте один цвет можно взять за основу, а второй оставить для акцентов. Читаемость текста на выбранном фоне проверяют отдельно.<\/p>"
+  },
+  {
+   "question": "Что такое CSS-анимации и переходы? Сравните transition и @keyframes/animation. Какие свойства анимируются эффективно (transform, opacity) и почему?",
+   "answer": "<p><strong><code>transition<\/code><\/strong> описывает плавный переход между старым и новым значениями свойства. Для запуска нужно изменение состояния, например наведение или добавление класса.<\/p><p><strong><code>@keyframes<\/code><\/strong> задаёт промежуточные кадры. Свойство <code>animation<\/code> связывает их с элементом и управляет длительностью, направлением и числом повторов. Так можно запустить движение при загрузке страницы.<\/p><div class=\"snippet\"><div class=\"codebar\"><span>CSS<\/span><button class=\"copy\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-copy\"><\/use><\/svg>Копировать<\/button><\/div><pre tabindex=\"0\"><code>button { transition: transform 180ms ease; }\nbutton:hover { transform: scale(1.05); }\n\n@keyframes appear {\n  from { opacity: 0; transform: translateY(8px); }\n  to   { opacity: 1; transform: translateY(0); }\n}\n.panel { animation: appear 250ms ease-out; }<\/code><\/pre><\/div><p><code>transform<\/code> и <code>opacity<\/code> часто обрабатываются на этапе композиции без пересчёта раскладки. Изменение ширины или отступов может затронуть соседние элементы. Для пользователей, чувствительных к движению, учитывают <code>prefers-reduced-motion<\/code>.<\/p>"
+  },
+  {
+   "question": "Что такое dataset и как хранить пользовательские данные в DOM? Какие риски безопасности связаны с динамической вставкой HTML?",
+   "answer": "<p><strong><code>dataset<\/code><\/strong> даёт доступ к HTML-атрибутам <code>data-*<\/code> через свойства DOM-элемента. Дефис в имени преобразуется в заглавную букву следующего слова. Значения хранятся как строки.<\/p><div class=\"snippet\"><div class=\"codebar\"><span>HTML<\/span><button class=\"copy\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-copy\"><\/use><\/svg>Копировать<\/button><\/div><pre tabindex=\"0\"><code>&lt;button data-product-id=\"42\"&gt;В корзину&lt;/button&gt;\n&lt;script&gt;\n  const button = document.querySelector('[data-product-id]');\n  const id = Number(button.dataset.productId);\n  button.dataset.state = 'added';\n  button.textContent = 'Товар ' + id + ' добавлен';\n&lt;/script&gt;<\/code><\/pre><\/div><p>Посетитель может прочитать и изменить эти атрибуты. Секреты в них хранить нельзя, а полученные от клиента данные нужно проверять на сервере. Вставка непроверенной строки через <code>innerHTML<\/code> может привести к XSS. Обычный текст выводят через <code>textContent<\/code>, а разрешённую HTML-разметку предварительно очищают проверенным санитайзером.<\/p><a class=\"source\" href=\"https://developer.mozilla.org/ru/docs/Web/API/HTMLElement/dataset\" target=\"_blank\" rel=\"noopener noreferrer\">MDN · dataset<\/a>"
+  },
+  {
+   "question": "Что такое DOM и как эффективно и безопасно с ним работать: выбор элементов (querySelector vs getElementById), создание/вставка/удаление, разница innerHTML/textContent/createElement.",
+   "answer": "<p><strong>DOM<\/strong> — объектное представление документа в виде дерева узлов. JavaScript может искать их, изменять, добавлять и удалять.<\/p><p><code>getElementById('list')<\/code> ищет по идентификатору без решётки. <code>querySelector('#list li')<\/code> принимает CSS-селектор и возвращает первое совпадение. Если элемент не найден, оба метода вернут <code>null<\/code>. Для всех совпадений используют <code>querySelectorAll<\/code>.<\/p><div class=\"snippet\"><div class=\"codebar\"><span>JavaScript<\/span><button class=\"copy\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-copy\"><\/use><\/svg>Копировать<\/button><\/div><pre tabindex=\"0\"><code>const list = document.getElementById('list');\nif (list) {\n  const item = document.createElement('li');\n  item.textContent = 'Новая строка';\n  list.append(item);\n  item.addEventListener('click', () =&gt; item.remove());\n}<\/code><\/pre><\/div><p><code>createElement<\/code> создаёт элемент, <code>append<\/code> добавляет его, <code>remove<\/code> удаляет. <code>textContent<\/code> вставляет текст буквально. <code>innerHTML<\/code> разбирает разметку и при присваивании заменяет потомков. Для внешнего текста безопаснее <code>textContent<\/code>. При массовых изменениях удобно собрать узлы в <code>DocumentFragment<\/code> и вставить их вместе.<\/p><a class=\"source\" href=\"https://developer.mozilla.org/en-US/docs/Web/API/Element/innerHTML\" target=\"_blank\" rel=\"noopener noreferrer\">MDN · Безопасная работа с innerHTML<\/a>"
+  },
+  {
+   "question": "Что такое UI (User Interface) в веб-дизайне?",
+   "answer": "<p><strong>UI (User Interface)<\/strong> — пользовательский интерфейс, то есть элементы, через которые человек получает информацию и управляет сайтом. К нему относятся меню, поля, кнопки, значки, сообщения и индикаторы состояния.<\/p><p>Например, в поиске интерфейс включает поле ввода, кнопку очистки, список результатов и сообщение об отсутствии совпадений. Важно, чтобы назначение каждого элемента было понятно, а результат действия был виден.<\/p>"
+  },
+  {
+   "question": "Что такое адаптивная вёрстка в веб-дизайне?",
+   "answer": "<p><strong>Адаптивная вёрстка<\/strong> позволяет одной странице подстраиваться под доступную ширину, размер текста и другие условия просмотра. Используют гибкие сетки, относительные размеры, адаптивные изображения, медиазапросы и запросы к контейнеру.<\/p><p>Например, на широком экране каталог занимает четыре колонки, на планшете — две, на телефоне — одну. Точки перестроения выбирают по тому, когда контент перестаёт удобно помещаться. Проверяют также промежуточные размеры и увеличение текста.<\/p>"
+  },
+  {
+   "question": "Что такое анимация в веб-дизайне?",
+   "answer": "<p><strong>Веб-анимация<\/strong> — изменение внешнего вида или положения элементов во времени. Она помогает заметить результат действия, понять переход между состояниями или дождаться загрузки.<\/p><p>Например, при раскрытии ответа поворачивается значок, а текст плавно появляется. Для простого перехода удобен CSS <code>transition<\/code>, для последовательности кадров — <code>@keyframes<\/code>. Сложное управление временем можно реализовать через Web Animations API. Важная информация должна быть доступна и при отключённом движении.<\/p>"
+  },
+  {
+   "question": "Что такое брендинг в веб-дизайне?",
+   "answer": "<p><strong>Брендинг<\/strong> формирует узнаваемый образ организации и ожидания от её продукта. На сайте он проявляется в логотипе, палитре, шрифтах, иллюстрациях, тоне сообщений и стиле взаимодействия.<\/p><p>Например, школа может использовать эмблему, один и тот же синий цвет и дружелюбные подписи в расписании, форме записи и письме с подтверждением. Единые правила закрепляют в руководстве по фирменному стилю.<\/p>"
+  },
+  {
+   "question": "Что такое веб-хостинг в веб-дизайне?",
+   "answer": "<p><strong>Веб-хостинг<\/strong> — услуга размещения файлов и, если нужно, серверной части сайта на оборудовании, доступном через интернет. При обращении браузера сервер возвращает страницу, ресурсы или данные.<\/p><p>Домен даёт сайту удобное имя, DNS связывает его с адресом сервиса, HTTPS защищает передачу данных. Для статической страницы достаточно хостинга файлов. Для приложения с серверным кодом выбирают среду с поддержкой нужного языка, базы данных и резервного копирования.<\/p>"
+  },
+  {
+   "question": "Что такое визуальная иерархия в веб-дизайне?",
+   "answer": "<p><strong>Визуальная иерархия<\/strong> показывает, в каком порядке читать содержимое и какое действие важнее. Её создают размером и насыщенностью текста, цветовым контрастом, расположением, выравниванием, группировкой и отступами.<\/p><p>В карточке курса сначала замечают название, затем дату и условия, после чего — кнопку записи. Если все элементы одинаково яркие и крупные, понять приоритеты становится сложнее. Смысловую структуру также передают заголовками HTML.<\/p>"
+  },
+  {
+   "question": "Что такое делегирование событий, зачем оно нужно и как его реализовать? Приведите пример.",
+   "answer": "<p><strong>Делегирование<\/strong> позволяет обрабатывать действия множества дочерних элементов одним слушателем на общем предке. При всплытии событие доходит до родителя. Это удобно, если новые элементы появляются динамически.<\/p><div class=\"snippet\"><div class=\"codebar\"><span>HTML<\/span><button class=\"copy\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-copy\"><\/use><\/svg>Копировать<\/button><\/div><pre tabindex=\"0\"><code>&lt;ul id=\"tasks\"&gt;\n  &lt;li&gt;Купить тетрадь &lt;button data-remove&gt;Удалить&lt;/button&gt;&lt;/li&gt;\n&lt;/ul&gt;\n&lt;script&gt;\n  const tasks = document.querySelector('#tasks');\n  tasks.addEventListener('click', event =&gt; {\n    const button = event.target.closest('button[data-remove]');\n    if (!button || !tasks.contains(button)) return;\n    button.closest('li')?.remove();\n  });\n&lt;/script&gt;<\/code><\/pre><\/div><p><code>target<\/code> указывает на исходную цель, а <code>currentTarget<\/code> — на элемент со слушателем. <code>closest<\/code> находит кнопку, даже если нажатие пришлось на вложенный значок. При таком подходе нужно учитывать, всплывает ли выбранное событие.<\/p>"
+  },
+  {
+   "question": "Что такое дизайн интерфейса (UI) в веб-дизайне?",
+   "answer": "<p><strong>UI-дизайн<\/strong> — проектирование внешнего вида и поведения элементов управления. Дизайнер определяет сетку, шрифты, палитру, размеры, интервалы и правила для повторяющихся компонентов.<\/p><p>Для кнопки «Отправить» продумывают обычное состояние, наведение, клавиатурный фокус, нажатие, ожидание ответа и недоступность. Пользователь должен понимать, можно ли нажать кнопку и приняла ли система действие.<\/p>"
+  },
+  {
+   "question": "Что такое дизайн пользовательского опыта (UX) в веб-дизайне?",
+   "answer": "<p><strong>UX (User Experience)<\/strong> — опыт человека при взаимодействии с продуктом. UX-дизайн изучает потребности, выстраивает понятный путь к цели и проверяет, где возникают затруднения.<\/p><p>Например, у записи на консультацию хороший сценарий позволяет сразу найти свободное время, заполнить короткую форму, исправить ошибку без потери данных и получить подтверждение. Качество оценивают по доле завершённых записей, времени, ошибкам и отзывам.<\/p>"
+  },
+  {
+   "question": "Что такое дизайн-система и как CSS-фреймворк соотносится с ней?",
+   "answer": "<p><strong>Дизайн-система<\/strong> объединяет принципы проектирования, значения цветов и отступов, типографику, компоненты, правила их применения и документацию. Она помогает дизайнерам и разработчикам создавать согласованные экраны.<\/p><p><strong>CSS-фреймворк<\/strong> предоставляет техническую основу — сетку, классы или готовые компоненты. Например, на базе Bootstrap можно реализовать кнопки дизайн-системы. Их фирменный вид, состояния, доступные подписи и правила выбора основного действия определяет команда продукта.<\/p>"
+  },
+  {
+   "question": "Что такое динамический CSS? Сравните способы: CSS-переменные, классы-модификаторы, style-атрибут, CSS-in-JS, @media/@container/@supports.",
+   "answer": "<p><strong>Динамический CSS<\/strong> — способы менять оформление по состоянию интерфейса, данным или условиям отображения.<\/p><ul><li><strong>CSS-переменные<\/strong> передают повторяющиеся значения через каскад. Например, <code>color: var(--text)<\/code> удобно для тем.<\/li><li><strong>Классы-модификаторы<\/strong> вроде <code>.card.is-selected<\/code> переключают заранее описанную группу стилей.<\/li><li><strong>Атрибут <code>style<\/code><\/strong> задаёт значения для одного элемента. Подходит для вычисляемого прогресса, например <code>bar.style.width = '60%'<\/code>.<\/li><li><strong>CSS-in-JS<\/strong> связывает стили с кодом компонента и его параметрами. В зависимости от библиотеки стили генерируются при сборке или в браузере.<\/li><li><strong><code>@media<\/code><\/strong> проверяет условия среды, <strong><code>@container<\/code><\/strong> — свойства контейнера, <strong><code>@supports<\/code><\/strong> — поддержку CSS-возможности браузером.<\/li><\/ul>"
+  },
+  {
+   "question": "Что такое компонентный подход к разметке? Как переиспользование компонентов влияет на семантику и доступность итогового HTML?",
+   "answer": "<p><strong>Компонентный подход<\/strong> делит интерфейс на самостоятельные повторяемые части с понятными параметрами. Например, один компонент карточки курса получает название, дату и ссылку, а используется в нескольких разделах.<\/p><p>Переиспользование распространяет и удачные решения, и ошибки. Кнопку действия делают через <code>&lt;button&gt;<\/code>, переход — через <code>&lt;a href&gt;<\/code>. Для полей связывают подписи и уникальные <code>id<\/code>, сохраняют логичный порядок фокуса и подбирают уровень заголовка под место на странице. Результат проверяют в итоговом DOM с несколькими экземплярами компонента.<\/p>"
+  },
+  {
+   "question": "Что такое контент-менеджмент в веб-дизайне?",
+   "answer": "<p><strong>Контент-менеджмент<\/strong> — планирование, создание, проверка, публикация и обновление материалов сайта. К ним относятся тексты, изображения, видео, документы и описания товаров.<\/p><p>В CMS редактор заполняет поля, проверяет предпросмотр, назначает рубрику и дату публикации. Дизайнер заранее учитывает разную длину заголовков, пропорции изображений и отсутствие необязательных данных. После публикации важно обновлять устаревшие сведения и исправлять неработающие ссылки.<\/p>"
+  },
+  {
+   "question": "Что такое концепция дизайна веб-сайта?",
+   "answer": "<p><strong>Концепция сайта<\/strong> — общая идея, которая связывает задачи аудитории с содержанием, структурой и визуальным стилем. Она задаёт характер продукта, основные сценарии, настроение, палитру и принципы компоновки.<\/p><p>Например, для сайта школы можно выбрать идею «Всё для учебного дня на одном экране». Тогда расписание и объявления получают приоритет, а фотографии мероприятий переходят ниже. Концепцию удобно показать подборкой визуальных примеров и макетом главной страницы.<\/p>"
+  },
+  {
+   "question": "Что такое мобильный дизайн в веб-дизайне?",
+   "answer": "<p><strong>Мобильный дизайн<\/strong> учитывает небольшой экран, управление пальцами, экранную клавиатуру, смену ориентации и нестабильную связь.<\/p><p>Выносят главное действие в удобную зону, сокращают формы, дают кнопкам достаточно места и выбирают подходящий <code>type<\/code> или <code>inputmode<\/code> для поля. Изображения оптимизируют по размеру. Действия, доступные при наведении мыши, дублируют для касания и клавиатуры.<\/p>"
+  },
+  {
+   "question": "Что такое позиционирование элементов (static, relative, absolute, fixed, sticky)? Как работает контекст наложения (stacking context) и свойство z-index?",
+   "answer": "<ul><li><strong><code>static<\/code><\/strong> — обычное положение в потоке. Координаты <code>top<\/code>, <code>left<\/code> и аналогичные не сдвигают элемент.<\/li><li><strong><code>relative<\/code><\/strong> — сдвиг относительно обычного положения с сохранением места в потоке. Может задать систему отсчёта для потомков.<\/li><li><strong><code>absolute<\/code><\/strong> — элемент исключается из потока и позиционируется относительно содержащего блока, часто ближайшего позиционированного предка.<\/li><li><strong><code>fixed<\/code><\/strong> — элемент исключается из потока и обычно закрепляется относительно окна. Например, предок с <code>transform<\/code> может изменить систему отсчёта.<\/li><li><strong><code>sticky<\/code><\/strong> — элемент сохраняет место в потоке, а при прокрутке удерживается у заданной границы, например <code>top: 0<\/code>, в пределах своего контейнера.<\/li><\/ul><p><strong>Контекст наложения<\/strong> группирует элементы при отрисовке. Его могут создать, например, <code>opacity<\/code> меньше 1 или <code>position: relative<\/code> вместе с числовым <code>z-index<\/code>. Внутри контекста <code>z-index<\/code> задаёт уровень наложения. Огромный индекс потомка не позволит ему перекрыть соседний контекст, если собственный родитель находится ниже.<\/p><a class=\"source\" href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Positioned_layout/Stacking_context\" target=\"_blank\" rel=\"noopener noreferrer\">MDN · Контекст наложения<\/a>"
+  },
+  {
+   "question": "Что такое пользовательский интерфейс в веб-дизайне?",
+   "answer": "<p><strong>Пользовательский интерфейс<\/strong> — всё, с помощью чего человек общается с сайтом. Пользователь вводит данные или выбирает действие, система показывает состояние и результат.<\/p><p>В форме входа полям нужны видимые подписи, кнопке — понятное название, а сообщению об ошибке — объяснение, что исправить. Эти элементы составляют UI. То, насколько быстро и удобно удалось войти, относится к UX.<\/p>"
+  },
+  {
+   "question": "Что такое принцип «меньше — значит больше» в веб-дизайне?",
+   "answer": "<p>Принцип <strong>«меньше — значит больше»<\/strong> предлагает оставлять на экране то, что помогает выполнить текущую задачу. Для этого сокращают повторения, выделяют одно основное действие и показывают второстепенные настройки по запросу.<\/p><p>Например, в форме подписки достаточно адреса почты, понятной кнопки и необходимых пояснений. Убирать подпись поля, сообщение об ошибке или важные условия ради минимализма не стоит.<\/p>"
+  },
+  {
+   "question": "Что такое принцип проектирования сайта «типографика первым»?",
+   "answer": "<p>Подход <strong>«типографика первым»<\/strong> означает, что макет начинают с реального текста. Сначала выбирают читаемый шрифт, размер основного текста, длину строки, межстрочный интервал и уровни заголовков. Затем вокруг этих параметров строят сетку и размещают иллюстрации.<\/p><p>Такой подход особенно полезен для статей и учебных материалов. Макет проверяют на длинных заголовках, кириллице, узком экране и при увеличении шрифта.<\/p>"
+  },
+  {
+   "question": "Что такое прототипирование в веб-дизайне?",
+   "answer": "<p><strong>Прототипирование<\/strong> — создание упрощённой модели будущего сайта для проверки структуры и сценариев до разработки. Черновой прототип показывает расположение блоков, а интерактивный позволяет нажимать на элементы и переходить между экранами.<\/p><p>Например, для записи на курс собирают цепочку «Каталог → Карточка курса → Форма → Подтверждение». Участнику предлагают записаться самостоятельно. Если он не замечает кнопку, меняют макет и повторяют проверку.<\/p>"
+  },
+  {
+   "question": "Что такое типографика в веб-дизайне?",
+   "answer": "<p><strong>Типографика<\/strong> — правила оформления и размещения текста, которые помогают читать страницу и различать уровни информации. В неё входят выбор гарнитуры, кегль, насыщенность, длина строки, межстрочное и межбуквенное расстояния, выравнивание и интервалы между абзацами.<\/p><p>Для статьи отправной точкой могут быть <code>font-size: 1rem<\/code>, <code>line-height: 1.6<\/code> и <code>max-width: 65ch<\/code>. Заголовки выделяют размером и насыщенностью. Затем проверяют, как конкретный шрифт выглядит на разных экранах.<\/p>"
+  },
+  {
+   "question": "Что такое функции именованные, стрелочные, короткое замыкание (&&, ||, ??) и тернарный оператор? Приведите практические примеры.",
+   "answer": "<p><strong>Именованная функция<\/strong> имеет собственное имя. <strong>Стрелочная функция<\/strong> записывается через <code>=&gt;<\/code> и берёт <code>this<\/code> из внешней области. Эти признаки описывают разные свойства функций.<\/p><p><strong>Короткое замыкание<\/strong> означает, что правое выражение вычисляется только при необходимости. <code>&amp;&amp;<\/code> продолжает при истинном левом значении, <code>||<\/code> — при ложном, <code>??<\/code> — только при <code>null<\/code> или <code>undefined<\/code>. Операторы возвращают значение одного из операндов. Тернарный оператор вычисляет одну из двух ветвей.<\/p><div class=\"snippet\"><div class=\"codebar\"><span>JavaScript<\/span><button class=\"copy\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-copy\"><\/use><\/svg>Копировать<\/button><\/div><pre tabindex=\"0\"><code>function double(n) { return n * 2; }\nconst square = n =&gt; n * n;\nconst count = 0;\nconst loggedIn = true;\nloggedIn &amp;&amp; console.log('Вход выполнен');\nconsole.log(count || 10); // 10\nconsole.log(count ?? 10); // 0\nconsole.log(count &gt; 0 ? 'Есть товары' : 'Пусто');<\/code><\/pre><\/div>"
+  },
+  {
+   "question": "Что такое цветовая гамма в веб-дизайне?",
+   "answer": "<p><strong>Цветовая гамма<\/strong> — согласованный набор цветов и оттенков сайта. Она задаёт настроение, поддерживает фирменный стиль и помогает выделить важные элементы.<\/p><p>В палитре определяют фон, поверхности, основной и второстепенный текст, акцент, а также цвета успеха, предупреждения и ошибки. Проверяют контраст каждой пары текста и фона. Состояние дополняют подписью или значком, чтобы его можно было распознать без различения цветов.<\/p>"
+  },
+  {
+   "question": "Что такое float и как он исторически использовался для вёрстки? Почему сегодня предпочитают Flexbox/Grid, и в каких случаях float всё ещё уместен (обтекание текстом)?",
+   "answer": "<p><strong><code>float<\/code><\/strong> прижимает элемент к левой или правой стороне контейнера и позволяет строчному содержимому обтекать его. Раньше так собирали колонки. Для прекращения обтекания применяли <code>clear<\/code>, а для включения плавающих потомков в высоту родителя — приём clearfix.<\/p><p>Flexbox и Grid явно управляют осями, промежутками и выравниванием, поэтому с ними проще строить адаптивные раскладки. <code>float<\/code> по-прежнему подходит для изображения внутри статьи. <code>display: flow-root<\/code> на контейнере помогает охватить плавающий элемент.<\/p><div class=\"snippet\"><div class=\"codebar\"><span>CSS<\/span><button class=\"copy\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-copy\"><\/use><\/svg>Копировать<\/button><\/div><pre tabindex=\"0\"><code>article { display: flow-root; }\narticle img {\n  float: left;\n  width: 35%;\n  margin: 0 1rem 0.5rem 0;\n}<\/code><\/pre><\/div>"
+  },
+  {
+   "question": "Юзабилити веб-сайтов и приложений для мобильных устройств.",
+   "answer": "<p><strong>Мобильное юзабилити<\/strong> показывает, насколько удобно, быстро и без ошибок человек решает задачу на телефоне.<\/p><ul><li>Проверяют чтение без постоянного масштабирования, отсутствие лишней горизонтальной прокрутки, размер кнопок и расстояние между ними.<\/li><li>Сокращают число полей, добавляют автозаполнение, подходящую клавиатуру и понятные сообщения рядом с ошибкой. Введённые данные сохраняют при возврате на шаг назад.<\/li><li>Проверяют медленную сеть, поворот экрана, доступность с экранным диктором и поведение при появлении клавиатуры.<\/li><\/ul><p>Для оценки дают нескольким людям реальную задачу, например найти расписание на завтра. Сравнивают успешность, время выполнения и число ошибочных нажатий.<\/p>"
+  }
+ ],
+ [
+  {
+   "question": "Выведите числа от 1 до 15: вместо кратных 3 — Fizz, вместо кратных 5 — Buzz, вместо кратных обоим — FizzBuzz.",
+   "answer": "<p>Сначала проверьте делимость на оба числа. Если раньше проверить только делимость на 3, для 15 получится Fizz.<\/p><div class=\"snippet\"><div class=\"codebar\"><span>JavaScript<\/span><button class=\"copy\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-copy\"><\/use><\/svg>Копировать<\/button><\/div><pre tabindex=\"0\"><code>for (let i = 1; i &lt;= 15; i++) {\n  if (i % 3 === 0 &amp;&amp; i % 5 === 0) console.log('FizzBuzz');\n  else if (i % 3 === 0) console.log('Fizz');\n  else if (i % 5 === 0) console.log('Buzz');\n  else console.log(i);\n}<\/code><\/pre><\/div><p><strong>Вывод по порядку<\/strong> — 1, 2, Fizz, 4, Buzz, Fizz, 7, 8, Fizz, Buzz, 11, Fizz, 13, 14, FizzBuzz.<\/p>"
+  },
+  {
+   "question": "Дан массив let arr = [1, 2, 3]. По порядку добавьте 4 в конец (push), добавьте 0 в начало (unshift), удалите последний элемент (pop) и первый элемент (shift). Выведите итоговый массив.",
+   "answer": "<p>Методы <code>push<\/code> и <code>pop<\/code> работают с концом массива, а <code>unshift<\/code> и <code>shift<\/code> — с началом. Все четыре меняют исходный массив.<\/p><div class=\"snippet\"><div class=\"codebar\"><span>JavaScript<\/span><button class=\"copy\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-copy\"><\/use><\/svg>Копировать<\/button><\/div><pre tabindex=\"0\"><code>let arr = [1, 2, 3];\narr.push(4);    // [1, 2, 3, 4]\narr.unshift(0); // [0, 1, 2, 3, 4]\narr.pop();      // [0, 1, 2, 3]\narr.shift();    // [1, 2, 3]\nconsole.log(arr);<\/code><\/pre><\/div><p><strong>Итог<\/strong> — <code>[1, 2, 3]<\/code>. Оба добавленных значения затем удалены.<\/p>"
+  },
+  {
+   "question": "Дан массив объектов { name, age }. Верните имена совершеннолетних (18+), отсортированные по возрасту по возрастанию.",
+   "answer": "<p>Сначала отберите взрослых, затем отсортируйте их по числовому полю <code>age<\/code>. Имена извлекают последними, пока возраст ещё доступен для сравнения.<\/p><div class=\"snippet\"><div class=\"codebar\"><span>JavaScript<\/span><button class=\"copy\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-copy\"><\/use><\/svg>Копировать<\/button><\/div><pre tabindex=\"0\"><code>const people = [\n  { name: 'Ира', age: 23 },\n  { name: 'Лев', age: 17 },\n  { name: 'Яна', age: 18 }\n];\n\nfunction adultNames(list) {\n  return list\n    .filter(person =&gt; person.age &gt;= 18)\n    .sort((a, b) =&gt; a.age - b.age)\n    .map(person =&gt; person.name);\n}\nconsole.log(adultNames(people)); // ['Яна', 'Ира']<\/code><\/pre><\/div><p><code>filter<\/code> создаёт новый массив, поэтому <code>sort<\/code> не меняет порядок в <code>people<\/code>.<\/p>"
+  },
+  {
+   "question": "Дан массив чисел. Верните объект { sum, avg }, не используя циклы (сумму и среднее).",
+   "answer": "<p>Метод <code>reduce<\/code> накапливает сумму, начиная с нуля. Для пустого массива договоримся возвращать <code>null<\/code> в поле среднего, так как делить на ноль нельзя.<\/p><div class=\"snippet\"><div class=\"codebar\"><span>JavaScript<\/span><button class=\"copy\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-copy\"><\/use><\/svg>Копировать<\/button><\/div><pre tabindex=\"0\"><code>function stats(numbers) {\n  const sum = numbers.reduce((total, n) =&gt; total + n, 0);\n  const avg = numbers.length ? sum / numbers.length : null;\n  return { sum, avg };\n}\n\nconsole.log(stats([2, 4, 9])); // { sum: 15, avg: 5 }\nconsole.log(stats([]));        // { sum: 0, avg: null }<\/code><\/pre><\/div>"
+  },
+  {
+   "question": "Дан объект scores = { math: 5, physics: 4, art: 5 }. Функция report(obj) через for...in возвращает массив строк \"<предмет>: <оценка>\" и общую сумму баллов.",
+   "answer": "<p>Цикл <code>for...in<\/code> перебирает ключи. Проверка <code>Object.hasOwn<\/code> исключает унаследованные свойства. Для возврата двух значений удобно использовать объект.<\/p><div class=\"snippet\"><div class=\"codebar\"><span>JavaScript<\/span><button class=\"copy\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-copy\"><\/use><\/svg>Копировать<\/button><\/div><pre tabindex=\"0\"><code>const scores = { math: 5, physics: 4, art: 5 };\n\nfunction report(obj) {\n  const lines = [];\n  let sum = 0;\n  for (const subject in obj) {\n    if (!Object.hasOwn(obj, subject)) continue;\n    lines.push(subject + ': ' + obj[subject]);\n    sum += obj[subject];\n  }\n  return { lines, sum };\n}\n\nconsole.log(report(scores));\n// { lines: ['math: 5', 'physics: 4', 'art: 5'], sum: 14 }<\/code><\/pre><\/div>"
+  },
+  {
+   "question": "Дан фрагмент: <p id=\"intro\" class=\"lead\">Текст<\/p>. Напишите четыре возможные варианта задания правила, которые задают color, и объясните, какое победит.",
+   "answer": "<p>Для заданного абзаца подходят четыре селектора. Проверим их в одной таблице стилей, без <code>!important<\/code>, каскадных слоёв и встроенного стиля.<\/p><div class=\"snippet\"><div class=\"codebar\"><span>HTML<\/span><button class=\"copy\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-copy\"><\/use><\/svg>Копировать<\/button><\/div><pre tabindex=\"0\"><code>&lt;style&gt;\n  p      { color: gray; }   /* 0-0-1 */\n  .lead  { color: green; }  /* 0-1-0 */\n  #intro { color: red; }    /* 1-0-0 */\n  p.lead { color: blue; }   /* 0-1-1 */\n&lt;/style&gt;\n&lt;p id=\"intro\" class=\"lead\"&gt;Текст&lt;/p&gt;<\/code><\/pre><\/div><p><strong>Текст будет красным.<\/strong> Специфичность сравнивается по группам слева направо — идентификаторы, классы и атрибуты, затем типы элементов. У <code>#intro<\/code> есть идентификатор. Порядок записи решил бы исход при равной специфичности и остальных равных условиях.<\/p>"
+  },
+  {
+   "question": "Написать стрелочную функцию calc(a, b, op = \"+\"), которая поддерживает +, -, *, /. При неизвестной операции возвращает \"?\".",
+   "answer": "<p>Параметр <code>op<\/code> по умолчанию равен плюсу. Из каждой ветки <code>switch<\/code> сразу возвращаем результат.<\/p><div class=\"snippet\"><div class=\"codebar\"><span>JavaScript<\/span><button class=\"copy\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-copy\"><\/use><\/svg>Копировать<\/button><\/div><pre tabindex=\"0\"><code>const calc = (a, b, op = '+') =&gt; {\n  switch (op) {\n    case '+': return a + b;\n    case '-': return a - b;\n    case '*': return a * b;\n    case '/': return a / b;\n    default: return '?';\n  }\n};\n\nconsole.log(calc(8, 2));      // 10\nconsole.log(calc(8, 2, '/')); // 4\nconsole.log(calc(8, 2, '^')); // ?<\/code><\/pre><\/div><p>Предполагается, что оба операнда — числа. Деление на ноль следует правилам JavaScript, например <code>8 / 0<\/code> даёт <code>Infinity<\/code>.<\/p>"
+  },
+  {
+   "question": "Напишите форму входа: семантические <label>, обязательные поля ввода, автодополнение, сообщение об ошибке.",
+   "answer": "<p>Свяжите подписи с полями через <code>for<\/code> и <code>id<\/code>. Атрибут <code>required<\/code> делает ввод обязательным. Для менеджера паролей укажите <code>username<\/code> и <code>current-password<\/code>. В примере форма только проверяет ввод на странице.<\/p><div class=\"snippet\"><div class=\"codebar\"><span>HTML<\/span><button class=\"copy\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-copy\"><\/use><\/svg>Копировать<\/button><\/div><pre tabindex=\"0\"><code>&lt;form id=\"login\" method=\"post\" novalidate&gt;\n  &lt;label for=\"email\"&gt;Электронная почта&lt;/label&gt;\n  &lt;input id=\"email\" name=\"email\" type=\"email\"\n         required autocomplete=\"username\" aria-describedby=\"error\"&gt;\n  &lt;label for=\"password\"&gt;Пароль&lt;/label&gt;\n  &lt;input id=\"password\" name=\"password\" type=\"password\"\n         required autocomplete=\"current-password\" aria-describedby=\"error\"&gt;\n  &lt;p id=\"error\" role=\"alert\"&gt;&lt;/p&gt;\n  &lt;button type=\"submit\"&gt;Войти&lt;/button&gt;\n&lt;/form&gt;\n&lt;script&gt;\n  const form = document.querySelector('#login');\n  const error = document.querySelector('#error');\n  form.addEventListener('submit', event =&gt; {\n    event.preventDefault();\n    const field = form.querySelector('input:invalid');\n    error.textContent = field ? field.validationMessage : '';\n    if (field) {\n      field.focus();\n      return;\n    }\n    // Здесь приложение может отправить данные серверу.\n  });\n&lt;/script&gt;<\/code><\/pre><\/div><p><code>novalidate<\/code> отключает автоматические всплывающие подсказки. Свойство <code>validationMessage<\/code> позволяет вывести сообщение в нужном месте. Саму авторизацию выполняет сервер.<\/p>"
+  },
+  {
+   "question": "Напишите функцию check(value), которая выводит typeof значения и результат Boolean(value). Проверьте на 0, '', '0', null, undefined, [], {}, NaN.",
+   "answer": "<div class=\"snippet\"><div class=\"codebar\"><span>JavaScript<\/span><button class=\"copy\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-copy\"><\/use><\/svg>Копировать<\/button><\/div><pre tabindex=\"0\"><code>function check(value) {\n  console.log(typeof value, Boolean(value));\n}\n\n[0, '', '0', null, undefined, [], {}, NaN].forEach(check);<\/code><\/pre><\/div><p><strong>Вывод<\/strong> в порядке входных значений<\/p><div class=\"snippet\"><div class=\"codebar\"><span>Результат<\/span><button class=\"copy\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-copy\"><\/use><\/svg>Копировать<\/button><\/div><pre tabindex=\"0\"><code>0          number     false\n''         string     false\n'0'        string     true\nnull       object     false\nundefined  undefined  false\n[]         object     true\n{}         object     true\nNaN        number     false<\/code><\/pre><\/div><p>Строка <code>'0'<\/code> непустая. Массив и обычный объект дают <code>true<\/code>, даже когда в них нет элементов или свойств. У <code>null<\/code> исторически результат <code>typeof<\/code> равен <code>'object'<\/code>.<\/p>"
+  },
+  {
+   "question": "Напишите функцию countdown(n), которая возвращает массив [n, n-1, ..., 1, \"Пуск!\"].",
+   "answer": "<p>Для целого <code>n<\/code> отсчитываем числа до единицы включительно. После цикла добавляем строку независимо от числа итераций.<\/p><div class=\"snippet\"><div class=\"codebar\"><span>JavaScript<\/span><button class=\"copy\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-copy\"><\/use><\/svg>Копировать<\/button><\/div><pre tabindex=\"0\"><code>function countdown(n) {\n  const result = [];\n  for (let i = n; i &gt;= 1; i--) result.push(i);\n  result.push('Пуск!');\n  return result;\n}\nconsole.log(countdown(3)); // [3, 2, 1, 'Пуск!']\nconsole.log(countdown(0)); // ['Пуск!']<\/code><\/pre><\/div>"
+  },
+  {
+   "question": "Напишите функцию countKeys(obj), которая возвращает количество собственных свойств объекта. Проверьте на объекте с вложенностью (вложенные не считаются).",
+   "answer": "<p><code>Reflect.ownKeys<\/code> возвращает все собственные ключи объекта, в том числе неперечисляемые и символьные. Вложенный объект занимает одну позицию.<\/p><div class=\"snippet\"><div class=\"codebar\"><span>JavaScript<\/span><button class=\"copy\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-copy\"><\/use><\/svg>Копировать<\/button><\/div><pre tabindex=\"0\"><code>function countKeys(obj) {\n  return Reflect.ownKeys(obj).length;\n}\n\nconst student = {\n  name: 'Саша',\n  address: { city: 'Омск', street: 'Лесная' }\n};\nconsole.log(countKeys(student)); // 2<\/code><\/pre><\/div><p>Для обычного объекта с перечисляемыми строковыми полями подойдёт и <code>Object.keys(obj).length<\/code>. Обход в глубину здесь не нужен.<\/p>"
+  },
+  {
+   "question": "Напишите функцию findIndex(arr, value), которая возвращает индекс элемента через indexOf, если элемента нет — возвращает \"не найдено\".",
+   "answer": "<p><code>indexOf<\/code> возвращает индекс первого совпадения или <code>-1<\/code>. Нулевой индекс допустим, поэтому проверяйте именно <code>-1<\/code>.<\/p><div class=\"snippet\"><div class=\"codebar\"><span>JavaScript<\/span><button class=\"copy\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-copy\"><\/use><\/svg>Копировать<\/button><\/div><pre tabindex=\"0\"><code>function findIndex(arr, value) {\n  const index = arr.indexOf(value);\n  return index === -1 ? 'не найдено' : index;\n}\nconsole.log(findIndex([4, 7, 4], 4)); // 0\nconsole.log(findIndex([4, 7, 4], 9)); // не найдено<\/code><\/pre><\/div>"
+  },
+  {
+   "question": "Напишите функцию table(n), которая возвращает массив строк вида \"n * i = результат\" для i от 1 до 5.",
+   "answer": "<p>Выполните пять итераций. На каждой сначала вычислите произведение, затем соберите строку.<\/p><div class=\"snippet\"><div class=\"codebar\"><span>JavaScript<\/span><button class=\"copy\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-copy\"><\/use><\/svg>Копировать<\/button><\/div><pre tabindex=\"0\"><code>function table(n) {\n  const rows = [];\n  for (let i = 1; i &lt;= 5; i++) {\n    rows.push(n + ' * ' + i + ' = ' + (n * i));\n  }\n  return rows;\n}\nconsole.log(table(3));\n// ['3 * 1 = 3', '3 * 2 = 6', '3 * 3 = 9', '3 * 4 = 12', '3 * 5 = 15']<\/code><\/pre><\/div>"
+  },
+  {
+   "question": "Напишите свою функцию toNumber(value) (не использовать стандартную), которая приводит значение к числу через Number() и выводит результат и Number.isNaN(). Проверьте на '42', '42px', '', true, null.",
+   "answer": "<p>Напишем собственную обёртку <code>toNumber<\/code>. Преобразование внутри неё выполняет <code>Number<\/code>, как указано в условии. <code>Number.isNaN<\/code> проверяет уже полученное число.<\/p><div class=\"snippet\"><div class=\"codebar\"><span>JavaScript<\/span><button class=\"copy\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-copy\"><\/use><\/svg>Копировать<\/button><\/div><pre tabindex=\"0\"><code>function toNumber(value) {\n  const result = Number(value);\n  console.log(result, Number.isNaN(result));\n  return result;\n}\n['42', '42px', '', true, null].forEach(toNumber);<\/code><\/pre><\/div><p><strong>Вывод<\/strong> в порядке входных значений<\/p><div class=\"snippet\"><div class=\"codebar\"><span>Результат<\/span><button class=\"copy\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-copy\"><\/use><\/svg>Копировать<\/button><\/div><pre tabindex=\"0\"><code>'42'     42    false\n'42px'   NaN   true\n''       0     false\ntrue     1     false\nnull     0     false<\/code><\/pre><\/div><p><code>Number<\/code> требует, чтобы строка целиком представляла число. Суффикс <code>px<\/code> мешает преобразованию.<\/p>"
+  },
+  {
+   "question": "Напишите функцию parity(n), которая возвращает \"чётное\" или \"нечётное\" с помощью тернарного оператора.",
+   "answer": "<p>Проверяем остаток от деления целого числа на 2. Тернарный оператор выбирает строку по результату сравнения.<\/p><div class=\"snippet\"><div class=\"codebar\"><span>JavaScript<\/span><button class=\"copy\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-copy\"><\/use><\/svg>Копировать<\/button><\/div><pre tabindex=\"0\"><code>function parity(n) {\n  return n % 2 === 0 ? 'чётное' : 'нечётное';\n}\nconsole.log(parity(0));  // чётное\nconsole.log(parity(-3)); // нечётное<\/code><\/pre><\/div>"
+  },
+  {
+   "question": "По кнопке #btn меняйте текст заголовка #title на «Нажато!» и цвет на красный. Используйте textContent и style.",
+   "answer": "<p>Сценарий расположен после разметки, поэтому оба элемента уже существуют к моменту поиска.<\/p><div class=\"snippet\"><div class=\"codebar\"><span>HTML<\/span><button class=\"copy\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-copy\"><\/use><\/svg>Копировать<\/button><\/div><pre tabindex=\"0\"><code>&lt;h1 id=\"title\"&gt;Заголовок&lt;/h1&gt;\n&lt;button type=\"button\" id=\"btn\"&gt;Нажать&lt;/button&gt;\n&lt;script&gt;\n  const title = document.querySelector('#title');\n  const btn = document.querySelector('#btn');\n  btn.addEventListener('click', () =&gt; {\n    title.textContent = 'Нажато!';\n    title.style.color = 'red';\n  });\n&lt;/script&gt;<\/code><\/pre><\/div><p>При нажатии меняются текстовое содержимое заголовка и его встроенный стиль.<\/p>"
+  },
+  {
+   "question": "Реализуйте одну и ту же функцию square(x), возвращающую квадрат числа, тремя способами: Function Declaration, Function Expression, Стрелочная функция.",
+   "answer": "<p>В каждом блоке своя область видимости. Так все три варианта с одинаковым именем можно проверить вместе.<\/p><div class=\"snippet\"><div class=\"codebar\"><span>JavaScript<\/span><button class=\"copy\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-copy\"><\/use><\/svg>Копировать<\/button><\/div><pre tabindex=\"0\"><code>{\n  // Function Declaration\n  function square(x) { return x * x; }\n  console.log(square(4)); // 16\n}\n{\n  // Function Expression\n  const square = function (x) { return x * x; };\n  console.log(square(4)); // 16\n}\n{\n  // Стрелочная функция\n  const square = x =&gt; x * x;\n  console.log(square(4)); // 16\n}<\/code><\/pre><\/div><p>Объявленную через <code>function<\/code> функцию можно вызвать до её объявления в той же области. Два варианта с <code>const<\/code> доступны только после инициализации.<\/p>"
+  },
+  {
+   "question": "Реализуйте переключение светлой/тёмной темы через CSS-переменные.",
+   "answer": "<p>Опишем две пары цветов. Кнопка переключает класс у корневого элемента, а все вложенные элементы получают новые значения переменных.<\/p><div class=\"snippet\"><div class=\"codebar\"><span>HTML<\/span><button class=\"copy\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-copy\"><\/use><\/svg>Копировать<\/button><\/div><pre tabindex=\"0\"><code>&lt;style&gt;\n  :root { --bg: #fff; --text: #192238; }\n  :root.dark { --bg: #192238; --text: #fff; }\n  body { background: var(--bg); color: var(--text); }\n  button { background: var(--text); color: var(--bg); padding: 12px; }\n&lt;/style&gt;\n&lt;h1&gt;Моя страница&lt;/h1&gt;\n&lt;button id=\"theme\" aria-pressed=\"false\"&gt;Тёмная тема&lt;/button&gt;\n&lt;script&gt;\n  const toggle = document.querySelector('#theme');\n  toggle.addEventListener('click', () =&gt; {\n    const dark = document.documentElement.classList.toggle('dark');\n    toggle.setAttribute('aria-pressed', String(dark));\n  });\n&lt;/script&gt;<\/code><\/pre><\/div><p>При повторном нажатии класс удаляется, возвращаются исходные цвета.<\/p>"
+  },
+  {
+   "question": "Сверстайте каркас страницы блога (HTML, CSS и JS): шапка с навигацией, основная область со статьёй (заголовок, дата, текст), боковая панель и подвал.",
+   "answer": "<p>Семантические элементы обозначают разделы блога. На широком экране статья и боковая панель стоят рядом, на узком — друг под другом. JavaScript выводит текущий год.<\/p><div class=\"snippet\"><div class=\"codebar\"><span>HTML<\/span><button class=\"copy\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-copy\"><\/use><\/svg>Копировать<\/button><\/div><pre tabindex=\"0\"><code>&lt;!doctype html&gt;\n&lt;html lang=\"ru\"&gt;\n&lt;head&gt;\n  &lt;meta charset=\"utf-8\"&gt;\n  &lt;meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"&gt;\n  &lt;title&gt;Блог о вёрстке&lt;/title&gt;\n  &lt;style&gt;\n    body { font: 1rem/1.6 system-ui; margin: auto; max-width: 960px; padding: 1rem; }\n    header, footer, aside { background: #edf2ff; padding: 1rem; }\n    nav { display: flex; gap: 1rem; flex-wrap: wrap; }\n    main { display: grid; gap: 1rem; margin-block: 1rem; }\n    @media (min-width: 44rem) {\n      main { grid-template-columns: 2fr 1fr; }\n    }\n  &lt;/style&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;header&gt;\n    &lt;nav aria-label=\"Меню\"&gt;\n      &lt;a href=\"#post\"&gt;Статья&lt;/a&gt;\n      &lt;a href=\"#author\"&gt;Об авторе&lt;/a&gt;\n    &lt;/nav&gt;\n  &lt;/header&gt;\n  &lt;main&gt;\n    &lt;article id=\"post\"&gt;\n      &lt;h1&gt;Первая сетка&lt;/h1&gt;\n      &lt;time datetime=\"2026-09-01\"&gt;1 сентября 2026&lt;/time&gt;\n      &lt;p&gt;Начнём с одной колонки и добавим вторую на широком экране.&lt;/p&gt;\n    &lt;/article&gt;\n    &lt;aside id=\"author\"&gt;&lt;h2&gt;Об авторе&lt;/h2&gt;Ира, веб-дизайнер&lt;/aside&gt;\n  &lt;/main&gt;\n  &lt;footer&gt;© Блог о вёрстке, &lt;span id=\"year\"&gt;&lt;/span&gt;&lt;/footer&gt;\n  &lt;script&gt;\n    document.querySelector('#year').textContent = new Date().getFullYear();\n  &lt;/script&gt;\n&lt;/body&gt;\n&lt;/html&gt;<\/code><\/pre><\/div>"
+  },
+  {
+   "question": "Сверстайте сетку карточек (HTML и CSS), которая автоматически подстраивается под ширину контейнера: минимум 200px на карточку, равные колонки, отступы между ними.",
+   "answer": "<p><code>auto-fit<\/code> создаёт столько колонок, сколько помещается, и схлопывает пустые. <code>minmax(200px, 1fr)<\/code> задаёт минимум и делит остаток поровну. <code>gap<\/code> управляет промежутками.<\/p><div class=\"snippet\"><div class=\"codebar\"><span>HTML<\/span><button class=\"copy\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-copy\"><\/use><\/svg>Копировать<\/button><\/div><pre tabindex=\"0\"><code>&lt;style&gt;\n  .cards {\n    display: grid;\n    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));\n    gap: 16px;\n  }\n  .cards article { background: #eaf0ff; padding: 16px; }\n&lt;/style&gt;\n&lt;section class=\"cards\"&gt;\n  &lt;article&gt;HTML&lt;/article&gt;\n  &lt;article&gt;CSS&lt;/article&gt;\n  &lt;article&gt;JavaScript&lt;/article&gt;\n&lt;/section&gt;<\/code><\/pre><\/div><p>При ширине 632 пикселя поместятся три колонки по 200 пикселей и два промежутка по 16. Если контейнер уже 200 пикселей, жёсткий минимум вызовет переполнение. Для такого случая можно заменить <code>200px<\/code> на <code>min(100%, 200px)<\/code>.<\/p>"
+  },
+  {
+   "question": "Сверстайте сетку карточек, которая автоматически подстраивается под ширину контейнера: минимум 200px на карточку, равные колонки, отступы между ними.",
+   "answer": "<p>Ещё один вариант — <code>auto-fill<\/code>. Он сохраняет места под пустые колонки. Это полезно, когда при малом числе карточек важно сохранить одинаковую ширину с полностью заполненной сеткой.<\/p><div class=\"snippet\"><div class=\"codebar\"><span>HTML<\/span><button class=\"copy\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-copy\"><\/use><\/svg>Копировать<\/button><\/div><pre tabindex=\"0\"><code>&lt;style&gt;\n  .grid {\n    display: grid;\n    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));\n    gap: 12px;\n  }\n  .grid &gt; div { background: #e8f4ff; padding: 20px; }\n&lt;/style&gt;\n&lt;div class=\"grid\"&gt;\n  &lt;div&gt;Новости&lt;/div&gt;\n  &lt;div&gt;Расписание&lt;/div&gt;\n  &lt;div&gt;Контакты&lt;/div&gt;\n&lt;/div&gt;<\/code><\/pre><\/div><p>Например, при ширине 420 пикселей получатся две равные колонки по 204 пикселя и промежуток 12 пикселей. Третья карточка перейдёт на следующую строку.<\/p>"
+  },
+  {
+   "question": "Сделайте карточку (HTML и CSS), которая меняет раскладку с вертикальной на горизонтальную в зависимости от ширины контейнера, а не окна.",
+   "answer": "<p>Обёртка объявляется контейнером с помощью <code>container-type: inline-size<\/code>. Правило <code>@container<\/code> меняет направление вложенной карточки, когда ширина обёртки достигает 400 пикселей.<\/p><div class=\"snippet\"><div class=\"codebar\"><span>HTML<\/span><button class=\"copy\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-copy\"><\/use><\/svg>Копировать<\/button><\/div><pre tabindex=\"0\"><code>&lt;style&gt;\n  .slot { container-type: inline-size; }\n  .card {\n    display: flex;\n    flex-direction: column;\n    gap: 16px;\n    background: #f0f3ff;\n    padding: 16px;\n  }\n  .cover { background: #ffd35a; min-height: 100px; }\n  @container (min-width: 400px) {\n    .card { flex-direction: row; }\n    .cover { flex: 0 0 140px; }\n  }\n&lt;/style&gt;\n&lt;div class=\"slot\"&gt;\n  &lt;article class=\"card\"&gt;\n    &lt;div class=\"cover\" aria-hidden=\"true\"&gt;&lt;/div&gt;\n    &lt;div&gt;&lt;h2&gt;Основы CSS&lt;/h2&gt;&lt;p&gt;Урок о контейнерах&lt;/p&gt;&lt;/div&gt;\n  &lt;/article&gt;\n&lt;/div&gt;<\/code><\/pre><\/div><p>Для проверки задайте <code>.slot<\/code> ширину 320 пикселей, затем 500. Во втором случае обложка перейдёт влево от текста, даже если окно браузера осталось тем же.<\/p><a class=\"source\" href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Containment/Container_queries\" target=\"_blank\" rel=\"noopener noreferrer\">MDN · Запросы к контейнеру<\/a>"
+  },
+  {
+   "question": "Сделайте кнопку, которая плавно увеличивается и меняет цвет при наведении. Используйте transition и эффективно анимируемые свойства.",
+   "answer": "<p>Для увеличения используем <code>transform<\/code>. Цвет плавно меняется за счёт прозрачности дополнительного слоя, поэтому соседние элементы не сдвигаются.<\/p><div class=\"snippet\"><div class=\"codebar\"><span>HTML<\/span><button class=\"copy\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-copy\"><\/use><\/svg>Копировать<\/button><\/div><pre tabindex=\"0\"><code>&lt;style&gt;\n  .action {\n    position: relative;\n    isolation: isolate;\n    border: 0;\n    border-radius: 12px;\n    padding: 12px 24px;\n    background: #244bc1;\n    color: white;\n    cursor: pointer;\n    transition: transform 200ms ease;\n  }\n  .action::before {\n    content: \"\";\n    position: absolute;\n    inset: 0;\n    z-index: -1;\n    border-radius: inherit;\n    background: #6b259c;\n    opacity: 0;\n    transition: opacity 200ms ease;\n  }\n  .action:is(:hover, :focus-visible) { transform: scale(1.07); }\n  .action:is(:hover, :focus-visible)::before { opacity: 1; }\n  @media (prefers-reduced-motion: reduce) {\n    .action, .action::before { transition: none; }\n    .action:is(:hover, :focus-visible) { transform: none; }\n  }\n&lt;/style&gt;\n&lt;button class=\"action\"&gt;Подробнее&lt;/button&gt;<\/code><\/pre><\/div>"
+  },
+  {
+   "question": "Сделайте навбар (HTML и CSS): логотип слева, меню по центру, кнопка справа; на узких экранах элементы переносятся в колонку. Используйте flex и медиазапрос.",
+   "answer": "<p>Две боковые области получают одинаковую долю свободного места. Это удерживает меню в центре даже при разной ширине логотипа и кнопки. На узком экране меняем направление обеих flex-групп.<\/p><div class=\"snippet\"><div class=\"codebar\"><span>HTML<\/span><button class=\"copy\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-copy\"><\/use><\/svg>Копировать<\/button><\/div><pre tabindex=\"0\"><code>&lt;style&gt;\n  .bar, .menu {\n    display: flex;\n    align-items: center;\n    gap: 16px;\n  }\n  .side { flex: 1 1 0; }\n  .right { text-align: right; }\n  @media (max-width: 640px) {\n    .bar, .menu { flex-direction: column; }\n    .side { flex: none; }\n  }\n&lt;/style&gt;\n&lt;header class=\"bar\"&gt;\n  &lt;div class=\"side\"&gt;&lt;strong&gt;Школа&lt;/strong&gt;&lt;/div&gt;\n  &lt;nav class=\"menu\"&gt;\n    &lt;a href=\"#news\"&gt;Новости&lt;/a&gt;\n    &lt;a href=\"#schedule\"&gt;Расписание&lt;/a&gt;\n  &lt;/nav&gt;\n  &lt;div class=\"side right\"&gt;&lt;button&gt;Войти&lt;/button&gt;&lt;/div&gt;\n&lt;/header&gt;<\/code><\/pre><\/div>"
+  },
+  {
+   "question": "Создайте карточку шириной 300px с padding 20px и border 2px (HTML и CSS). Покажите расчёт итоговой ширины при content-box и border-box, и сделайте так, чтобы карточка реально занимала 300px.",
+   "answer": "<p><strong><code>content-box<\/code><\/strong> задаёт ширину содержимого. Полная ширина с внутренними отступами и рамкой равна 300 + 2 × 20 + 2 × 2 = <strong>344 пикселя<\/strong>.<\/p><p><strong><code>border-box<\/code><\/strong> включает отступы и рамку в указанные 300 пикселей. На содержимое остаётся 300 − 40 − 4 = <strong>256 пикселей<\/strong>. Внешние отступы <code>margin<\/code> в обоих случаях считают отдельно.<\/p><div class=\"snippet\"><div class=\"codebar\"><span>HTML<\/span><button class=\"copy\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-copy\"><\/use><\/svg>Копировать<\/button><\/div><pre tabindex=\"0\"><code>&lt;style&gt;\n  .card {\n    box-sizing: border-box;\n    width: 300px;\n    padding: 20px;\n    border: 2px solid #2648c2;\n  }\n&lt;/style&gt;\n&lt;article class=\"card\"&gt;Ровно 300 пикселей с рамкой&lt;/article&gt;<\/code><\/pre><\/div>"
+  },
+  {
+   "question": "Создайте объект user с полями name и age. Добавьте метод greet(), который возвращает «Привет, <name>!», и метод birthday(), который увеличивает age на 1.",
+   "answer": "<p>Краткая запись методов позволяет обратиться к текущему объекту через <code>this<\/code>. Первый метод возвращает строку, второй изменяет возраст.<\/p><div class=\"snippet\"><div class=\"codebar\"><span>JavaScript<\/span><button class=\"copy\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-copy\"><\/use><\/svg>Копировать<\/button><\/div><pre tabindex=\"0\"><code>const user = {\n  name: 'Ира',\n  age: 18,\n  greet() {\n    return 'Привет, ' + this.name + '!';\n  },\n  birthday() {\n    this.age += 1;\n  }\n};\nconsole.log(user.greet()); // Привет, Ира!\nuser.birthday();\nconsole.log(user.age);     // 19<\/code><\/pre><\/div>"
+  },
+  {
+   "question": "Создание заданных элементов дизайна сайта: кнопки в 3 состояниях и 3 размерах.",
+   "answer": "<p><strong>Пример для Figma.<\/strong> Соберите один компонент Button с двумя свойствами вариантов — <code>Size<\/code> и <code>State<\/code>. Три размера и три состояния дадут девять комбинаций.<\/p><ul><li><strong>Размеры.<\/strong> Задайте для S, M и L высоту 32, 40 и 48 пикселей, горизонтальные отступы 12, 16 и 20 пикселей. Размеры шрифта — 14, 16 и 18 пикселей соответственно.<\/li><li><strong>Состояния.<\/strong> Для Default выберите синий фон <code>#3056D3<\/code>, для Hover — <code>#2445B5<\/code>, для Pressed — <code>#19358F<\/code>. Текст оставьте белым. В нажатом состоянии добавьте внутреннюю тень.<\/li><li><strong>Сборка.<\/strong> Поместите надпись «Записаться» в Auto Layout, выровняйте по центру и задайте скругление 8 пикселей. Создайте компонент, добавьте варианты и разложите их в сетку 3 × 3.<\/li><li><strong>Проверка.<\/strong> В Prototype свяжите состояния через Change to, используя While hovering и While pressing. Проверьте каждый размер и более длинную надпись.<\/li><\/ul>"
+  },
+  {
+   "question": "Создание оригинал-макета сайта по направлению «Школа» в Figma.",
+   "answer": "<p><strong>Вариант макета «Школа № 12».<\/strong> Цель главной страницы — помочь ученику найти расписание, а родителю узнать о поступлении и связаться со школой.<\/p><p><strong>1. Сетка.<\/strong> Создайте в Figma фрейм шириной 1440 пикселей с 12 колонками, полями 120 и промежутками 24. Для мобильного макета возьмите 390 пикселей, 4 колонки и поля 16.<\/p><p><strong>2. Шапка и первый экран.<\/strong> Слева поставьте эмблему и название, рядом — «О школе», «Ученикам», «Родителям», «Контакты». На первом экране разместите фото школы, заголовок «Учимся вместе» и две кнопки — «Расписание» и «Запись в первый класс».<\/p><p><strong>3. Содержимое.<\/strong> Добавьте три карточки новостей с датами, блок ближайших событий, адрес, телефон, часы работы и карту. В подвале повторите контакты и ссылки на документы.<\/p><p><strong>4. Стиль.<\/strong> Используйте белый фон, тёмно-синий текст и жёлтый акцент. Задайте стили заголовков и основного текста. Кнопки, карточки и навигацию оформите как компоненты с Auto Layout.<\/p><p><strong>5. Проверка.<\/strong> На мобильном экране перестройте карточки в колонку, а меню сверните. Свяжите кнопку «Расписание» с отдельным экраном выбора класса. В режиме просмотра пройдите путь до расписания и обратно.<\/p>"
+  },
+  {
+   "question": "Функция grade(score) возвращает «A» при score ≥ 90, «B» при 75–89, «C» при 60–74 и «F» в остальных случаях.",
+   "answer": "<p>Проверяйте пороги от большего к меньшему. Если выполнение дошло до следующей строки, все предыдущие условия уже ложны.<\/p><div class=\"snippet\"><div class=\"codebar\"><span>JavaScript<\/span><button class=\"copy\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-copy\"><\/use><\/svg>Копировать<\/button><\/div><pre tabindex=\"0\"><code>function grade(score) {\n  if (score &gt;= 90) return 'A';\n  if (score &gt;= 75) return 'B';\n  if (score &gt;= 60) return 'C';\n  return 'F';\n}\nconsole.log([59, 60, 74, 75, 89, 90].map(grade));\n// ['F', 'C', 'C', 'B', 'B', 'A']<\/code><\/pre><\/div>"
+  },
+  {
+   "question": "Выведите числа от 1 до 15: вместо кратных 3 — Fizz, вместо кратных 5 — Buzz, вместо кратных обоим — FizzBuzz.",
+   "answer": "<p><strong>Вариант со сборкой строки.<\/strong> Независимые проверки добавляют Fizz и Buzz по очереди. Если обе проверки ложны, пустая строка заменяется числом через <code>||<\/code>.<\/p><div class=\"snippet\"><div class=\"codebar\"><span>JavaScript<\/span><button class=\"copy\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-copy\"><\/use><\/svg>Копировать<\/button><\/div><pre tabindex=\"0\"><code>for (let i = 1; i &lt;= 15; i++) {\n  let label = '';\n  if (i % 3 === 0) label += 'Fizz';\n  if (i % 5 === 0) label += 'Buzz';\n  console.log(label || i);\n}<\/code><\/pre><\/div><p><strong>Проверка<\/strong> — для 3 получится Fizz, для 5 получится Buzz, для 15 обе части объединятся в FizzBuzz.<\/p>"
+  },
+  {
+   "question": "Дан массив let arr = [1, 2, 3]. По порядку добавьте 4 в конец (push), добавьте 0 в начало (unshift), удалите последний элемент (pop) и первый элемент (shift). Выведите итоговый массив.",
+   "answer": "<p>Здесь полезно проверить не только сам массив, но и возвращаемые значения методов. При добавлении метод возвращает новую длину, а при удалении — извлечённый элемент.<\/p><div class=\"snippet\"><div class=\"codebar\"><span>JavaScript<\/span><button class=\"copy\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-copy\"><\/use><\/svg>Копировать<\/button><\/div><pre tabindex=\"0\"><code>let arr = [1, 2, 3];\nconsole.log(arr.push(4));    // 4 — длина\nconsole.log(arr.unshift(0)); // 5 — длина\nconsole.log(arr.pop());      // 4 — удалённый элемент\nconsole.log(arr.shift());    // 0 — удалённый элемент\nconsole.log(arr);            // [1, 2, 3]<\/code><\/pre><\/div>"
+  }
+ ]
+]
+</script>
+<script>
+'use strict';
+const $ = selector => document.querySelector(selector);
+const icon = name => '<svg class="icon" aria-hidden="true"><use href="#i-' + name + '"></use></svg>';
+const questions = JSON.parse($('#data').textContent);
+const tabs = [...document.querySelectorAll('[role=tab]')];
+const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
+const query = $('#query'), bookmarks = $('#saved'), theme = $('#theme'), expand = $('#expand');
+const labels = ['Вопрос', 'Задание'];
+const get = key => { try { return localStorage.getItem('pm04-' + key); } catch { return null; } };
+const set = (key, value) => { try { localStorage.setItem('pm04-' + key, value); } catch {} };
+let saved = new Set();
+try { saved = new Set(JSON.parse(get('saved') || '[]')); } catch {}
+let active = 0, savedOnly = false, visible = [];
+const normalize = text => text.toLowerCase().replaceAll('ё','е').replace(/[\u2010-\u2015]/g,'-').replace(/\s+/g,' ').trim();
+const matches = (entry, term) => {
+  if (savedOnly && !saved.has(entry.id)) return false;
+  if (!term) return true;
+  if (/^№?\s*\d{1,2}$/.test(term)) return entry.n === Number(term.replace(/[^0-9]/g, ''));
+  return term.split(' ').every(token => entry.search.includes(token));
+};
+
+function syncTheme() {
+  const dark = document.documentElement.dataset.theme === 'dark';
+  theme.innerHTML = icon(dark ? 'sun' : 'moon');
+  theme.title = dark ? 'Включить светлую тему' : 'Включить тёмную тему';
+  theme.setAttribute('aria-label', theme.title);
+}
+theme.onclick = () => {
+  const root = document.documentElement;
+  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  set('theme', root.dataset.theme);
+  syncTheme();
+};
+syncTheme();
+
+async function copyCode(button, code) {
+  let ok = false;
+  try { await navigator.clipboard.writeText(code.textContent); ok = true; }
+  catch {
+    const selection = getSelection(), range = document.createRange();
+    range.selectNodeContents(code);
+    selection.removeAllRanges();
+    selection.addRange(range);
+    try { ok = document.execCommand('copy'); } catch {}
+    if (ok) selection.removeAllRanges();
+  }
+  button.innerHTML = ok ? icon('done') + 'Скопировано' : 'Текст выделен';
+  $('#status').textContent = ok ? 'Код скопирован' : 'Текст выделен. Используйте команду копирования.';
+  clearTimeout(button.restore);
+  button.restore = setTimeout(() => { button.innerHTML = icon('copy') + 'Копировать'; }, 1800);
+}
+
+function showAnswer(entry, open) {
+  const {article, toggle, answer, data} = entry;
+  if (open && !answer.hasChildNodes()) {
+    // All answer markup is preformatted at build time, never from user input.
+    answer.innerHTML = data.answer;
+    for (const copy of answer.querySelectorAll('.copy')) {
+      copy.onclick = () => copyCode(copy, copy.closest('.snippet').querySelector('code'));
+    }
+  }
+  toggle.setAttribute('aria-expanded', String(open));
+  answer.hidden = !open;
+  article.classList.toggle('open', open);
+}
+function updateMark(entry) {
+  const marked = saved.has(entry.id);
+  entry.mark.setAttribute('aria-pressed', String(marked));
+  entry.mark.title = marked ? 'Убрать из закладок' : 'Добавить в закладки';
+  entry.mark.setAttribute('aria-label', labels[entry.section] + ' ' + entry.n + '. ' + entry.mark.title);
+}
+
+const entries = questions.map((items, section) => items.map((data, i) => {
+  const n = i + 1, id = tabs[section].id + '-' + n;
+  const article = $('#row').content.firstElementChild.cloneNode(true);
+  article.querySelector('.question').textContent = data.question;
+  article.querySelector('.number').textContent = String(n).padStart(2, '0');
+  const toggle = article.querySelector('.toggle'), mark = article.querySelector('.mark');
+  const answer = article.querySelector('.answer');
+  answer.id = 'answer-' + id;
+  toggle.setAttribute('aria-controls', answer.id);
+  const entry = { n, id, article, toggle, mark, answer, section, data, search: normalize(data.question) };
+  toggle.onclick = () => {
+    showAnswer(entry, answer.hidden);
+    syncExpand();
+  };
+  mark.onclick = () => {
+    if (saved.has(id)) saved.delete(id);
+    else saved.add(id);
+    set('saved', JSON.stringify([...saved]));
+    updateMark(entry);
+    const pos = visible.indexOf(entry);
+    refresh();
+    if (savedOnly) (visible[pos]?.mark || visible.at(-1)?.mark || $('#reset')).focus({preventScroll:true});
+  };
+  updateMark(entry);
+  panels[section].append(article);
+  return entry;
+}));
+
+function syncExpand() {
+  const allOpen = visible.length > 0 && visible.every(item => !item.answer.hidden);
+  expand.disabled = visible.length === 0;
+  expand.title = allOpen ? 'Свернуть все' : 'Развернуть все';
+  expand.setAttribute('aria-label', expand.title);
+  expand.innerHTML = icon(allOpen ? 'collapse' : 'expand') + '<span>' + expand.title + '</span>';
+}
+expand.onclick = () => {
+  const open = visible.some(item => item.answer.hidden);
+  visible.forEach(item => showAnswer(item, open));
+  syncExpand();
+};
+
+function refresh() {
+  const term = normalize(query.value);
+  const results = entries.map((group, i) => {
+    const list = group.filter(item => {
+      const match = matches(item, term);
+      item.article.hidden = !match;
+      return match;
+    });
+    panels[i].hidden = active !== i;
+    tabs[i].setAttribute('aria-selected', String(active === i));
+    tabs[i].tabIndex = active === i ? 0 : -1;
+    tabs[i].querySelector('.count').textContent = list.length;
+    return list;
+  });
+  visible = results[active];
+  bookmarks.setAttribute('aria-pressed', String(savedOnly));
+  bookmarks.title = savedOnly ? 'Показать все вопросы' : 'Показать закладки';
+  bookmarks.setAttribute('aria-label', bookmarks.title + '. В закладках ' + saved.size);
+  $('#savedCount').textContent = saved.size;
+  $('#clear').hidden = !query.value;
+  $('kbd').hidden = !!query.value;
+  $('#status').textContent = 'Найдено в разделе «' + (active ? 'Практика' : 'Теория') + '» — ' + visible.length;
+  syncExpand();
+  $('#empty').hidden = visible.length > 0;
+  if (!visible.length) {
+    const other = 1 - active;
+    const canSwitch = results[other].length > 0;
+    const isSearch = Boolean(term);
+    $('#emptyIcon').innerHTML = icon(isSearch ? 'search' : 'bookmark');
+    $('#empty h2').textContent = isSearch ? 'Совпадений в разделе нет' : 'Здесь пока нет закладок';
+    $('#empty p').textContent = canSwitch
+      ? 'В другом разделе найдено ' + results[other].length + '.'
+      : isSearch ? 'Попробуйте другое слово или номер.' : 'Нажмите на значок закладки рядом с вопросом, чтобы вернуться к нему позже.';
+    const reset = $('#reset');
+    reset.textContent = canSwitch ? (other ? 'Перейти к практике' : 'Перейти к теории')
+      : isSearch ? 'Очистить поиск' : 'Показать все вопросы';
+    reset.onclick = () => {
+      if (canSwitch) active = other;
+      else if (isSearch) query.value = '';
+      else savedOnly = false;
+      refresh();
+      if (isSearch && !canSwitch) query.focus();
+      else tabs[active].focus();
+    };
+  }
+}
+bookmarks.onclick = () => {
+  savedOnly = !savedOnly;
+  if (savedOnly && !entries[active].some(e => matches(e,normalize(query.value))) &&
+      entries[1-active].some(e => matches(e,normalize(query.value)))) active = 1-active;
+  refresh();
+};
+
+tabs.forEach((tab, i) => {
+  tab.onclick = () => { active = i; refresh(); };
+  tab.onkeydown = event => {
+    if (!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
+    event.preventDefault();
+    active = event.key === 'Home' ? 0 : event.key === 'End' ? 1 : 1-i;
+    refresh();
+    tabs[active].focus();
+  };
+});
+query.oninput = refresh;
+$('#clear').onclick = () => { query.value = ''; refresh(); query.focus(); };
+document.addEventListener('keydown', event => {
+  if (event.key === '/' && !event.metaKey && !event.ctrlKey && !event.altKey && document.activeElement !== query) {
+    event.preventDefault();
+    query.focus();
+    query.select();
+  }
+  if (event.key === 'Escape' && document.activeElement === query) {
+    if (query.value) { query.value = ''; refresh(); }
+    else query.blur();
+  }
+});
+const up = $('#up');
+window.addEventListener('scroll', () => { up.hidden = scrollY < 600; }, { passive: true });
+up.onclick = () => {
+  window.scrollTo({top:0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+  tabs[active].focus({preventScroll:true});
+};
+refresh();
+</script>
+</body>
+</html>
